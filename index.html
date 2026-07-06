@@ -1,400 +1,1214 @@
-<!DOCTYPE HTML>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ru">
+
 <head>
-   <meta charset="utf-8">
-   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-   <title>ООО Интернет технологии - проектирование и разработка IT решений</title>
-   <meta name="viewport" content="width=device-width, initial-scale=1">
-   <meta name="description" content="ООО Интернет технологии" />
-   <meta name="keywords"
-      content="Олег Шабалов,Шабалов,Зеленодольск,Казань,ИТ,IT,разработка,проектирование,управление,Интернет технологии,компания,ООО,1648032075" />
-   <meta name="author" content="Олег Шабалов" />
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-   <link rel="icon" type="image/png" href="/images/logo.png">
-   <link href="https://fonts.googleapis.com/css?family=Quicksand:300,400,500,700" rel="stylesheet">
-   <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,400i,700" rel="stylesheet">
-   <link href="https://fonts.googleapis.com/css?family=Montserrat|Open+Sans|Raleway&display=swap" rel="stylesheet">
-   <link rel="stylesheet" href="css/animate.css">
-   <link rel="stylesheet" href="css/bootstrap.css">
-   <link rel="stylesheet" href="css/style.css">
-   <script src="js/modernizr-2.6.2.min.js"></script>
-   <script type="module" src="index.js"></script>
-   <script src="js/profile-card.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ООО «Интернет технологии»</title>
+
+    <meta name="description"
+        content="Автоматизация бизнеса на маркетплейсах. Разработка интеграций, API, CRM и аналитических систем.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
 </head>
 
 <body>
-   <div id="colorlib-page">
-      <div class="container-wrap">
-         <a href="#" class="js-colorlib-nav-toggle colorlib-nav-toggle" data-toggle="collapse" data-target="#navbar"
-            aria-expanded="false" aria-controls="navbar"><i></i></a>
-         <aside id="colorlib-aside" role="complementary" class="border js-fullheight no-print">
-            <div class="text-center">
-               <div class="author-img">
-                  <img alt="profile-img" src="images/logo.png" style="width: 300px;">
-               </div>
-               <!--<p style="font-size: 21px;font-weight: bold;color:black;margin: 10px">ООО<br>Интернет технологии</p>
-                <p style="font-size: 12px;color:white;margin: 8px">ПРОЕКТИРОВАНИЕ и РАЗРАБОТКА IT</p>-->
+
+<header class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
+
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="#">
+
+<img src="images/logo.png" width="45">
+
+Интернет технологии
+
+</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="#problems">Проблемы</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#advantages">Почему мы</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#skills">Экспертиза</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#calculator">Калькулятор</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#clients">Клиенты</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#reviews">Отзывы</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#contacts">Контакты</a>
+</li>
+
+</ul>
+
+<a href="#contacts" class="btn btn-warning ms-3">
+
+Получить консультацию
+
+</a>
+
+</div>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<span class="badge bg-warning text-dark mb-3">
+
+С 2011 года автоматизируем бизнес
+
+</span>
+
+<h1>
+
+Автоматизация бизнеса
+
+для маркетплейсов
+
+</h1>
+
+<p>
+
+Разрабатываем интеграции, API, CRM, дашборды и корпоративные системы для
+
+Ozon,
+
+Wildberries,
+
+Яндекс Маркета,
+
+Мегамаркета
+
+и других площадок.
+
+</p>
+
+<div class="mt-4">
+
+<a href="#calculator" class="btn btn-warning btn-lg">
+
+Рассчитать стоимость
+
+</a>
+
+<a href="#contacts" class="btn btn-outline-dark btn-lg">
+
+Связаться
+
+</a>
+
+</div>
+
+</div>
+
+<div class="col-lg-6 text-center">
+
+<img src="images/hero.png"
+
+class="img-fluid">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="problems" class="section">
+
+<div class="container">
+
+<h2 class="section-title">
+
+Проблемы, которые мы решаем
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="card-custom">
+
+<h4>
+
+📦 Ручной ввод данных
+
+</h4>
+
+<p>
+
+Менеджеры ежедневно переносят информацию между маркетплейсами,
+
+CRM и учетной системой.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card-custom">
+
+<h4>
+
+📊 Нет полной аналитики
+
+</h4>
+
+<p>
+
+Продажи,
+
+остатки,
+
+возвраты и прибыль находятся в разных сервисах.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card-custom">
+
+<h4>
+
+⚠ Ошибки интеграций
+
+</h4>
+
+<p>
+
+Заказы теряются,
+
+остатки расходятся,
+
+сотрудники исправляют ошибки вручную.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card-custom">
+
+<h4>
+
+⚙ Готовые решения не подходят
+
+</h4>
+
+<p>
+
+Типовые сервисы не учитывают особенности вашего бизнеса.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card-custom">
+
+<h4>
+
+💰 Потеря прибыли
+
+</h4>
+
+<p>
+
+Ошибки в остатках и ценообразовании приводят к финансовым потерям.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="card-custom">
+
+<h4>
+
+🚀 Медленный рост
+
+</h4>
+
+<p>
+
+Без автоматизации сложно масштабировать бизнес и увеличивать оборот.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="advantages" class="section bg-light">
+
+<div class="container">
+
+<h2 class="section-title">
+
+Почему выбирают нас
+
+</h2>
+
+<div class="row text-center g-4">
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<h2 id="projectsCount">
+
+542+
+
+</h2>
+
+<p>
+
+Реализованных проектов
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<h2>
+
+100+
+
+</h2>
+
+<p>
+
+Компаний доверяют нам
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<h2>
+
+15 лет
+
+</h2>
+
+<p>
+
+Опыта разработки
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="stat-card">
+
+<h2>
+
+24/7
+
+</h2>
+
+<p>
+
+Поддержка проектов
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row mt-5">
+
+<div class="col-lg-6">
+
+<h3>
+
+Почему клиенты остаются с нами
+
+</h3>
+
+<ul class="list-group list-group-flush">
+
+<li class="list-group-item">
+
+✔ Бесплатная аналитика задачи
+
+</li>
+
+<li class="list-group-item">
+
+✔ Работаем с API всех крупных маркетплейсов
+
+</li>
+
+<li class="list-group-item">
+
+✔ Индивидуальное проектирование решений
+
+</li>
+
+<li class="list-group-item">
+
+✔ Прозрачные сроки и стоимость
+
+</li>
+
+<li class="list-group-item">
+
+✔ Долгосрочная техническая поддержка
+
+</li>
+
+</ul>
+
+</div>
+
+<div class="col-lg-6 text-center">
+
+<img src="images/about.png"
+
+class="img-fluid">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- Экспертные области -->
+
+<section id="skills" class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+
+            Наши экспертные области
+
+        </h2>
+
+        <p class="section-subtitle">
+
+            Мы создаём цифровые решения, которые помогают селлерам быстрее работать,
+            меньше ошибаться и больше зарабатывать.
+
+        </p>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+
+                <div class="skill-card">
+
+                    <div class="icon">🔗</div>
+
+                    <h4>API-интеграции</h4>
+
+                    <p>
+
+                        Интегрируем Ozon, Wildberries, Яндекс Маркет,
+                        Мегамаркет, 1С, Bitrix24, МойСклад и другие системы.
+
+                    </p>
+
+                </div>
+
             </div>
-            <nav id="colorlib-main-menu" role="navigation" class="navbar" style="padding-top: 0em">
-               <div id="navbar" class="collapse">
-                  <ul>
-                      <li><a href="#" data-nav-section="what">Зачем мы</a></li>
-                      <li><a href="#" data-nav-section="skills">Компетенции</a></li>
-                     <!--<li><a href="#" data-nav-section="about">Обо мне</a></li>-->
-                     <!--<li><a href="#" data-nav-section="projects">Портфолио</a></li>-->
-                     <!--<li><a href="#" data-nav-section="blogs">Blogs</a></li>-->
-                      <li><a href="#" data-nav-section="clients">Наши клиенты</a></li>
-                     <li><a href="#" data-nav-section="projects">Отзывы</a></li>
-                     <!--<li><a href="#" data-nav-section="education">Образование</a></li>-->
-                     <li><a href="#" data-nav-section="footer">Контакты</a>
-                     </li>
-                  </ul>
-               </div>
-            </nav>
-             <div class="text-center">
 
-                 <p style="font-size: 12px;color:black;font-weight: bold;">Создано в 2011 году в Татарстане</p>
-             </div>
-         </aside>
-         <div id="colorlib-main">
-             <section class="colorlib-about" data-section="what">
-               <div class="colorlib-narrow-content">
-                  <div class="row animate-box" data-animate-effect="fadeInLeft">
-                     <div class="about-desc">
-                         <p style="font-style: italic; text-align:right;">«Дело, сделанное с пользой, приносит радость.»</p>
-                        <h1>Зачем мы</h1>
-                        <div id="what"></div>
-                     </div>
-                  </div>
-               </div>
-            </section>
+            <div class="col-lg-4">
 
-             <!--------------------[START] Skills---------------------------->
-            <section class="colorlib-skills" data-section="skills">
-               <div class="colorlib-narrow-content">
-                  <div class="row row-bottom-padded-sm animate-box" data-animate-effect="fadeInLeft">
-                     <div class="about-desc">
-                        <h1>Компетенции</h1>
-                     </div>
-                  </div>
-                  <div id="skills" class="row">
-                  </div>
-               </div>
-            </section>
-            <!--------------------[END] Skills------------------------------>
+                <div class="skill-card">
 
-             <!--------------------[START] About me----------------------------
-            <section class="colorlib-about" data-section="about">
-               <div class="colorlib-narrow-content">
-                  <div class="row animate-box" data-animate-effect="fadeInLeft">
-                     <div class="about-desc">
-                        <h1>Обо мне</h1>
-                        <div id="bio"></div>
-                     </div>
-                  </div>
-               </div>
-            </section>
-            --------------------[END] About me---------------------------->
+                    <div class="icon">📊</div>
 
-            <!--------------------[START] Blogs-----------------------------
-            <section class="colorlib-blogs no-print" data-section="blogs">
-               <div class="colorlib-narrow-content">
-                  <div class="row row-bottom-padded-sm animate-box" data-animate-effect="fadeInLeft">
-                     <div class="about-desc">
-                        <h1>Медиа</h1>
-                     </div>
-                  </div>
-                   <ul id="accordion" class="accordion animate-box" data-animate-effect="fadeInLeft">
-                     <li class="open">
-                        <ul id="blogs" class="submenu" style="display: block;">Выступление на Kazan Digital Week 2024</ul>
-                     </li>
-                     <a class="readmore" href="https://vkvideo.ru/video-173650063_456239135?t=7h54m46s" target="_blank">
-                        <p>Открыть видео в VK &RightArrow;</p>
-                     </a>
-                  </ul>
-                  <ul id="accordion" class="accordion animate-box" data-animate-effect="fadeInLeft">
-                     <li class="open">
-                        <ul id="blogs" class="submenu" style="display: block;">Интервью в моем родном городе Зеленодольск</ul>
-                     </li>
-                     <a class="readmore" href="https://vk.com/video10278464_456239115" target="_blank">
-                        <p>Открыть видео в VK &RightArrow;</p>
-                     </a>
-                  </ul>
-               </div>
-            </section>
-            --------------------[END] Blogs------------------------------->
+                    <h4>Дашборды</h4>
 
-            <!--------------------[START] Clients -------------------------->
-             <br><br>
-            <section class="colorlib-contact" data-section="clients">
-               <div class="colorlib-narrow-content">
-                  <div class="row row-bottom-padded-sm animate-box" data-animate-effect="fadeInLeft">
-                     <div class="about-desc">
-                        <h1>Наши <span style="color: #debd7c">клиенты</span></h1>
-                         <p style="font-style: italic; text-align:right;">На 31.12.2025г реализовано 542 проекта.</p>
-                         <img alt="banapal" src="images/banapal.png" style="height: 30px;margin: 3px">&nbsp;&nbsp;&nbsp;
-                         <img alt="coffe-mashina" src="images/aleksei.png" style="height: 30px;margin: 3px">&nbsp;&nbsp;&nbsp;
-                         <img alt="rawlife" src="images/rawlife.jpg" style="height: 30px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;
-                         <img alt="music-market" src="images/mm.png" style="height: 30px;border-radius: 5px;margin: 3px">
-                         <br><br>
-                         <img alt="daloria" src="images/daloria.jpg" style="height: 70px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="denmare" src="images/denmare.png" style="height: 70px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="elementx" src="images/elementx.jpg" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="alanbase" src="images/alanbase.jpg" style="height: 70px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="tatestate" src="images/tatestate.jpg" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="krea" src="images/krea.png" style="height: 70px;margin: 3px">
-                         <br><br>
-                         <img alt="medma" src="images/medma.jpg" style="height: 35px;margin: 3px;">&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="perfomax" src="images/perfomax.png" style="height: 35px;margin: 3px;">&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="monro" src="images/monro.png" style="height: 35px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="reliton" src="images/reliton.png" style="height: 35px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="trust" src="images/trust.png" style="height: 35px;border-radius: 5px;margin: 3px">
-                         <br><br>
-                         <img alt="steklo" src="images/steklo.jpg" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="oreh" src="images/oreh.jpg" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="zerkalo" src="images/zerkalo.jpg" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="arr" src="images/arr.jpg" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="closs" src="images/closs.jpeg" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="sg" src="images/sg.jpg" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="gribaleva" src="images/gribaleva.png" style="height: 70px;border-radius: 5px;margin: 3px">
-                         <br><br>
-                         <img alt="samokat" src="images/samokat.png" style="height: 30px;margin: 3px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="dv" src="images/dv.png" style="height: 30px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="fsk" src="images/fsk.png" style="height: 30px;margin: 3px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="perevod" src="images/perevod.png" style="height: 30px;margin: 3px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <br><br>
-                         <img alt="alfa" src="images/alfa.jpg" style="height: 40px;margin: 3px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="strah" src="images/strah.png" style="height: 40px;margin: 3px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="ural" src="images/ural.jpg" style="height: 40px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="veraniko" src="images/veraniko.png" style="height: 40px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="acoola" src="images/acoola.png" style="height: 40px;border-radius: 5px;margin: 3px">
-                         <br><br>
-                         <img alt="skobmir" src="images/skobmir.png" style="height: 30px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="acoola" src="images/vodoley.png" style="height: 30px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="acoola" src="images/neshkola.png" style="height: 30px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="ss" src="images/ss.png" style="height: 30px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="centr" src="images/centr.png" style="height: 30px;border-radius: 5px;margin: 3px">
-                         <br><br>
-                         <img alt="ice" src="images/ice.png" style="height: 40px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="ipc" src="images/ipc.png" style="height: 40px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="mp" src="images/mp.png" style="height: 40px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="vadim" src="images/vadim.png" style="height: 40px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="ds" src="images/ds.png" style="height: 40px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <br><br>
-                         <img alt="bgd" src="images/bgd.png" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="ms" src="images/ms.png" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="la" src="images/la.png" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="nv" src="images/nv.png" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="dudin" src="images/dudin.png" style="height: 30px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;
-                         <br><br>
-                         <img alt="edshop" src="images/edshop.png" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="matklass" src="images/matklass.png" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="marks" src="images/marks.png" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="askona" src="images/askona.png" style="height: 70px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="idgroup" src="images/idgroup.png" style="height: 30px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <img alt="horsspb" src="images/horsspb.png" style="height: 20px;border-radius: 5px;margin: 3px">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                         <p style="font-style: italic; text-align:right;">Портфолио по запросу.</p>
-                     </div>
-                  </div>
-               </div>
-            </section>
-            <!--------------------[END] Contact----------------------------->
+                    <p>
 
-              <!--------------------[START] Projects------------------------>
-            <section class="colorlib-projects no-print" data-section="projects">
-               <div class="colorlib-narrow-content">
-                  <div class="row row-bottom-padded-sm animate-box" data-animate-effect="fadeInLeft">
-                     <div class="about-desc">
-                        <h1>Отзывы</h1>
-                     </div>
-                  </div>
-                  <ul id="accordion" class="accordion animate-box" data-animate-effect="fadeInLeft">
-                     <li>
+                        Создаем аналитику продаж, прибыли, остатков
+                        и эффективности рекламы в режиме реального времени.
 
-                        <div class="link">
-                           <p style="margin-bottom: 0px">Смотреть</p>
-                           <i class="fa fa-chevron-down"></i>
-                        </div>
+                    </p>
 
-                        <ul id="web-projects" class="submenu">
-                        </ul>
-                     </li>
-                      <!--
-                     <li>
-                        <div class="link">
-                           <p style="margin-bottom: 0px">Интеграции
-                           </p>
-                           <i class="fa fa-chevron-down"></i>
-                        </div>
-                        <ul id="software-projects" class="submenu">
-                        </ul>
-                     </li>
-                     <li>
-                        <div class="link">
-                           <p style="margin-bottom: 0px">ИИ
-                           </p>
-                           <i class="fa fa-chevron-down"></i>
-                        </div>
-                        <ul id="android-projects" class="submenu">
-                        </ul>
-                     </li>
-                     <li>
-                        <div class="link">
-                           <p style="margin-bottom: 0px">Проектирование
-                           </p>
-                           <i class="fa fa-chevron-down"></i>
-                        </div>
-                        <ul id="freelance-projects" class="submenu">
-                        </ul>
-                     </li>
-                      <li>
-                        <div class="link">
-                           <p style="margin-bottom: 0px">Десктоп приложения
-                           </p>
-                           <i class="fa fa-chevron-down"></i>
-                        </div>
-                        <ul id="freelance-projects" class="submenu">
-                        </ul>
-                     </li>
-                      <li>
-                        <div class="link">
-                           <p style="margin-bottom: 0px">Дашборды
-                           </p>
-                           <i class="fa fa-chevron-down"></i>
-                        </div>
-                        <ul id="freelance-projects" class="submenu">
-                        </ul>
-                     </li>
-                     -->
-                  </ul>
-               </div>
-            </section>
-            <!--------------------[END] Projects---------------------------->
+                </div>
 
-            <!--------------------[START] Work Experience-------------------
-            <section class="colorlib-experience" data-section="experience">
-               <div class="colorlib-narrow-content">
-                  <div class="row row-bottom-padded-sm animate-box fadeInLeft animated"
-                     data-animate-effect="fadeInLeft">
-                     <div class="about-desc">
-                        <h1>Отзывы</h1>
-                     </div>
-                  </div>
-                  <div class="timeline-centered" id="experience">
-                  </div>
-               </div>
-            </section>
-            --------------------[END] Work Experience--------------------->
+            </div>
 
-            <!--------------------[START] Contact---------------------------
-            <section class="colorlib-contact" data-section="contact">
-               <div class="colorlib-narrow-content">
-                  <div class="row row-bottom-padded-sm animate-box" data-animate-effect="fadeInLeft">
-                     <div class="about-desc">
-                        <h1>Контакты</h1>
-                     </div>
-                  </div>
-               </div>
-            </section>
-            --------------------[END] Contact----------------------------->
+            <div class="col-lg-4">
 
-             <!--------------------[START] Call---------------------------
-            <div style="text-align: center"><button onclick="document.getElementById('id01').style.display='block'" style="width:auto;color:black;background-color:#debd7c;border-radius:16px;border:none">Заказать обратный звонок</button></div>
-            <div id="id01" class="modal">
-                <span onclick="document.getElementById('id01').style.display='none'" class="close" title="Close Modal">×</span>
-                <form class="modal-content animate" action="">
-                    <div class="container" style="background-color:#debd7c">
-                        <label><b>Имя</b></label>
-                        <input type="text" placeholder="Введите Имя" name="name" required>
-                        <label><b>Контакт</b></label>
-                        <input type="text" placeholder="Введите контакт" name="contact" required>
-                        <label><b>Комментарий</b></label>
-                        <input type="text" placeholder="Введите комментарий" name="comment" required>
-                        <div class="clearfix">
-                            <button type="submit" class="signupbtn" name="submit_tel">Отправить</button>
-                        </div>
+                <div class="skill-card">
+
+                    <div class="icon">💻</div>
+
+                    <h4>Разработка ПО</h4>
+
+                    <p>
+
+                        Индивидуальные веб-сервисы,
+                        CRM,
+                        внутренние системы,
+                        боты и автоматизация процессов.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="skill-card">
+
+                    <div class="icon">☁️</div>
+
+                    <h4>Серверная инфраструктура</h4>
+
+                    <p>
+
+                        Настройка Linux,
+                        Docker,
+                        Kubernetes,
+                        Git,
+                        облачной инфраструктуры
+                        и резервного копирования.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="skill-card">
+
+                    <div class="icon">🗄️</div>
+
+                    <h4>Базы данных</h4>
+
+                    <p>
+
+                        Проектирование PostgreSQL,
+                        MySQL,
+                        ClickHouse,
+                        оптимизация производительности.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="skill-card">
+
+                    <div class="icon">📈</div>
+
+                    <h4>Архитектура решений</h4>
+
+                    <p>
+
+                        Проектируем масштабируемые информационные системы,
+                        которые растут вместе с бизнесом.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- Калькулятор -->
+
+<section id="calculator" class="section bg-light">
+
+    <div class="container">
+
+        <h2 class="section-title">
+
+            Калькулятор стоимости автоматизации
+
+        </h2>
+
+        <p class="section-subtitle">
+
+            Выберите необходимые услуги и получите ориентировочную стоимость проекта.
+
+        </p>
+
+        <div class="calculator">
+
+            <div class="row">
+
+                <div class="col-lg-6">
+
+                    <div class="form-check mb-3">
+
+                        <input class="form-check-input service"
+
+                               type="checkbox"
+
+                               value="50000">
+
+                        <label class="form-check-label">
+
+                            Интеграция Ozon
+
+                        </label>
+
                     </div>
-                </form>
+
+                    <div class="form-check mb-3">
+
+                        <input class="form-check-input service"
+
+                               type="checkbox"
+
+                               value="50000">
+
+                        <label class="form-check-label">
+
+                            Интеграция Wildberries
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check mb-3">
+
+                        <input class="form-check-input service"
+
+                               type="checkbox"
+
+                               value="35000">
+
+                        <label class="form-check-label">
+
+                            Дашборд аналитики
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check mb-3">
+
+                        <input class="form-check-input service"
+
+                               type="checkbox"
+
+                               value="70000">
+
+                        <label class="form-check-label">
+
+                            CRM / ERP
+
+                        </label>
+
+                    </div>
+
+                    <div class="form-check mb-3">
+
+                        <input class="form-check-input service"
+
+                               type="checkbox"
+
+                               value="30000">
+
+                        <label class="form-check-label">
+
+                            Настройка сервера
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <label class="form-label">
+
+                        Количество товаров
+
+                    </label>
+
+                    <input
+
+                        type="number"
+
+                        id="products"
+
+                        class="form-control"
+
+                        placeholder="Например: 5000">
+
+                    <div class="result-box mt-4">
+
+                        <h4>
+
+                            Стоимость проекта
+
+                        </h4>
+
+                        <h2 id="totalPrice">
+
+                            0 ₽
+
+                        </h2>
+
+                        <p id="projectTime">
+
+                            Срок выполнения появится после расчета
+
+                        </p>
+
+                    </div>
+
+                </div>
+
             </div>
 
-             <?if(isset($_POST["submit_tel"]))
-                {
-                $email = 'ваша_почта@yandex.com';
-                /* Отправляем email */
-                mail($email, "Заказ обратного звонка на сайте ...", "\n
-                Посетитель заказал обратный звонок! \n
-                Телефон : ".$_POST['tel']."
-                ");
-                echo 'Заявка принята!';
-                }
-             ?>
+        </div>
 
-            <script>
-                var modal = document.getElementById('id01');
-                window.onclick = function(event) {
-                    if (event.target == modal) {
-                        modal.style.display = "none";
-                    }
-                }
-            </script>
-             --------------------[END] Call----------------------------->
+    </div>
+
+</section>
 
 
-            <!--------------------[START] Footer---------------------------->
-            <section class="colorlib-footer no-print" data-section="footer">
-               <div class="colorlib-narrow-content">
-                   <div class="about-desc">
-                        <h1>Контакты</h1>
-                   </div>
-                  <footer class="footer" id="footer"></footer>
-               </div>
-            </section>
-            <!--------------------[END] Footer------------------------------>
-         </div>
-         <!-----[END] Main Page--------->
-      </div>
-   </div>
-   <!-- jQuery -->
-   <script src="js/jquery.min.js"></script>
-   <!-- jQuery Easing -->
-   <script src="js/jquery.easing.1.3.js"></script>
-   <!-- Bootstrap -->
-   <script src="js/bootstrap.min.js"></script>
-   <!-- Waypoints -->
-   <script src="js/jquery.waypoints.min.js"></script>
-   <!-- Flexslider -->
-   <script src="js/jquery.flexslider-min.js"></script>
-   <!-- Counters -->
-   <script src="js/jquery.countTo.js"></script>
-   <!-- MAIN JS -->
-   <script src="js/main.js"></script>
 
-   <!-- Yandex.Metrika counter -->
-   <script type="text/javascript">
-       (function (m, e, t, r, i, k, a) {
-           m[i] = m[i] || function () {
-               (m[i].a = m[i].a || []).push(arguments)
-           };
-           m[i].l = 1 * new Date();
-           for (var j = 0; j < document.scripts.length; j++) {
-               if (document.scripts[j].src === r) {
-                   return;
-               }
-           }
-           k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
-       })
-       (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+<!-- Клиенты -->
 
-       ym(101488819, "init", {
-           clickmap: true,
-           trackLinks: true,
-           accurateTrackBounce: true
-       });
-   </script>
-   <noscript>
-       <div><img src="https://mc.yandex.ru/watch/101488819" style="position:absolute; left:-9999px;" alt=""/></div>
-   </noscript>
-   <!-- /Yandex.Metrika counter -->
+<section id="clients" class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+
+            Нам доверяют
+
+        </h2>
+
+        <p class="section-subtitle">
+
+            Более 100 компаний уже автоматизировали свои процессы вместе с нами.
+
+        </p>
+
+        <div class="row g-4 text-center">
+
+            <div class="col-6 col-md-3">
+
+                <img src="images/alfa.jpg" class="img-fluid client-logo">
+
+            </div>
+
+            <div class="col-6 col-md-3">
+
+                <img src="images/mm.png" class="img-fluid client-logo">
+
+            </div>
+
+            <div class="col-6 col-md-3">
+
+                <img src="images/rawlife.jpg" class="img-fluid client-logo">
+
+            </div>
+
+            <div class="col-6 col-md-3">
+
+                <img src="images/medma.jpg" class="img-fluid client-logo">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- Отзывы -->
+
+<section id="reviews" class="section bg-light">
+
+<div class="container">
+
+<h2 class="section-title">
+
+Отзывы клиентов
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="review-card">
+
+<div class="stars">
+
+★★★★★
+
+</div>
+
+<h5>
+
+Павел
+
+</h5>
+
+<span>
+
+Альфа-Сервис
+
+</span>
+
+<p>
+
+Ребята выполнили задачу точно в срок.
+
+Работать приятно,
+
+очень рекомендую.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="review-card">
+
+<div class="stars">
+
+★★★★★
+
+</div>
+
+<h5>
+
+Анастасия
+
+</h5>
+
+<span>
+
+Mug&Plate
+
+</span>
+
+<p>
+
+Получили систему,
+
+которая полностью автоматизировала создание карточек товаров.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="review-card">
+
+<div class="stars">
+
+★★★★★
+
+</div>
+
+<h5>
+
+Александр
+
+</h5>
+
+<span>
+
+R.A.W. LIFE
+
+</span>
+
+<p>
+
+Работаем вместе уже несколько лет.
+
+Всегда качественно,
+
+быстро и профессионально.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- Контакты -->
+
+<section id="contacts" class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Свяжитесь с нами
+        </h2>
+
+        <p class="section-subtitle">
+            Расскажите о своей задаче — мы бесплатно проведем анализ и предложим оптимальное решение.
+        </p>
+
+        <div class="row g-5">
+
+            <div class="col-lg-5">
+
+                <div class="contact-card">
+
+                    <h4>Контакты</h4>
+
+                    <div class="contact-item">
+                        📞
+                        <span>+7 (843) 715-80-66</span>
+                    </div>
+
+                    <div class="contact-item">
+                        ✉️
+                        <span>info@tatarit.ru</span>
+                    </div>
+
+                    <div class="contact-item">
+                        📍
+                        <span>Россия</span>
+                    </div>
+
+                    <div class="mt-4">
+
+                        <a href="https://t.me/olegshabalov"
+                           class="btn btn-primary w-100 mb-3"
+                           target="_blank">
+
+                            Telegram
+
+                        </a>
+
+                        <a href="https://wa.me/78437158066"
+                           class="btn btn-success w-100"
+                           target="_blank">
+
+                            WhatsApp
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-7">
+
+                <div class="contact-form">
+
+                    <h4 class="mb-4">
+
+                        Оставить заявку
+
+                    </h4>
+
+                    <form id="contactForm">
+
+                        <div class="mb-3">
+
+                            <input
+                                id="name"
+                                type="text"
+                                class="form-control"
+                                placeholder="Ваше имя">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <input
+                                id="email"
+                                type="email"
+                                class="form-control"
+                                placeholder="Email">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <input
+                                id="phone"
+                                type="tel"
+                                class="form-control"
+                                placeholder="Телефон">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <textarea
+                                id="message"
+                                rows="5"
+                                class="form-control"
+                                placeholder="Расскажите о вашей задаче"></textarea>
+
+                        </div>
+
+                        <button
+                            class="btn btn-warning btn-lg w-100"
+                            type="submit">
+
+                            Отправить заявку
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- Плавающий чат -->
+
+<div id="chatWidget">
+
+    <button id="chatButton">
+
+        💬
+
+    </button>
+
+    <div id="chatWindow">
+
+        <h5>
+
+            Быстрый вопрос
+
+        </h5>
+
+        <textarea
+            id="quickMessage"
+            rows="4"
+            placeholder="Введите сообщение..."></textarea>
+
+        <button
+            id="sendQuickMessage"
+            class="btn btn-warning w-100 mt-3">
+
+            Отправить
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- Footer -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-lg-4">
+
+                <h4>
+
+                    Интернет технологии
+
+                </h4>
+
+                <p>
+
+                    Разработка корпоративных решений,
+                    API-интеграций,
+                    автоматизация бизнеса,
+                    аналитика и сопровождение проектов.
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <h5>
+
+                    Навигация
+
+                </h5>
+
+                <ul class="footer-links">
+
+                    <li><a href="#problems">Проблемы</a></li>
+                    <li><a href="#advantages">Почему мы</a></li>
+                    <li><a href="#skills">Экспертиза</a></li>
+                    <li><a href="#calculator">Калькулятор</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <h5>
+
+                    Контакты
+
+                </h5>
+
+                <p>
+
+                    info@tatarit.ru
+
+                </p>
+
+                <p>
+
+                    +7 (843) 715-80-66
+
+                </p>
+
+                <p>
+
+                    Telegram: @olegshabalov
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="text-center">
+
+            © ООО «Интернет технологии», 2011–2025
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script type="module" src="index.js"></script>
+
 </body>
 
 </html>
