@@ -22,67 +22,42 @@
 <body>
 
 <header class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
-
-<div class="container">
-
-<a class="navbar-brand fw-bold" href="#">
-
-<img src="images/logo.png" width="45">
-
-Интернет технологии
-
-</a>
-
-<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
-
-<span class="navbar-toggler-icon"></span>
-
-</button>
-
-<div class="collapse navbar-collapse" id="menu">
-
-<ul class="navbar-nav ms-auto">
-
-<li class="nav-item">
-<a class="nav-link" href="#problems">Проблемы</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#advantages">Почему мы</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#skills">Экспертиза</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#calculator">Калькулятор</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#clients">Клиенты</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#reviews">Отзывы</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="#contacts">Контакты</a>
-</li>
-
-</ul>
-
-<a href="#contacts" class="btn btn-warning ms-3">
-
-Получить консультацию
-
-</a>
-
-</div>
-
-</div>
-
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+            Интернет <span class="gold">технологии</span>
+        </a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#problems">Проблемы</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#advantages">Почему мы</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#skills">Экспертиза</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#calculator">Калькулятор</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#clients-carousel">Клиенты</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#reviews">Отзывы</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contacts">Контакты</a>
+                </li>
+            </ul>
+            <a href="#contacts" class="btn btn-warning ms-3">
+                Получить консультацию
+            </a>
+        </div>
+    </div>
 </header>
 
 <section class="hero">
@@ -141,13 +116,6 @@ Wildberries,
 
 </div>
 
-<div class="col-lg-6 text-center">
-
-<img src="images/hero.png"
-
-class="img-fluid">
-
-</div>
 
 </div>
 
@@ -765,57 +733,100 @@ class="img-fluid">
 
 
 
-<!-- Клиенты -->
-
-<section id="clients" class="section">
-
+<!-- ==========================
+     КЛИЕНТЫ (3 отдельные карусели)
+========================== -->
+<section id="clients-carousel" class="section">
     <div class="container">
-
         <h2 class="section-title">
-
             Нам доверяют
-
         </h2>
-
         <p class="section-subtitle">
-
-            Более 100 компаний уже автоматизировали свои процессы вместе с нами.
-
+            Более 100 компаний уже автоматизировали свои процессы вместе с нами
         </p>
 
-        <div class="row g-4 text-center">
-
-            <div class="col-6 col-md-3">
-
-                <img src="images/alfa.jpg" class="img-fluid client-logo">
-
+        <!-- ===== КАРУСЕЛЬ 1 ===== -->
+        <div class="carousel-wrapper">
+            <h4 class="carousel-title">Наши партнёры</h4>
+            <div class="carousel-container" id="carousel1">
+                <div class="carousel-track">
+                    <img src="images/banapal.png" alt="Banapal">
+                    <img src="images/aleksei.png" alt="Coffee Mashina">
+                    <img src="images/rawlife.jpg" alt="Raw Life">
+                    <img src="images/mm.png" alt="Music Market">
+                    <img src="images/daloria.jpg" alt="Daloria">
+                    <img src="images/denmare.png" alt="Denmare">
+                    <img src="images/elementx.jpg" alt="Element X">
+                    <img src="images/alanbase.jpg" alt="Alanbase">
+                    <img src="images/tatestate.jpg" alt="Tatestate">
+                    <img src="images/krea.png" alt="Krea">
+                    <img src="images/medma.jpg" alt="Medma">
+                    <img src="images/perfomax.png" alt="Perfomax">
+                </div>
             </div>
-
-            <div class="col-6 col-md-3">
-
-                <img src="images/mm.png" class="img-fluid client-logo">
-
-            </div>
-
-            <div class="col-6 col-md-3">
-
-                <img src="images/rawlife.jpg" class="img-fluid client-logo">
-
-            </div>
-
-            <div class="col-6 col-md-3">
-
-                <img src="images/medma.jpg" class="img-fluid client-logo">
-
-            </div>
-
         </div>
 
+        <!-- ===== КАРУСЕЛЬ 2 ===== -->
+        <div class="carousel-wrapper no-title">
+            <div class="carousel-container" id="carousel2">
+                <div class="carousel-track">
+                    <img src="images/monro.png" alt="Monro">
+                    <img src="images/reliton.png" alt="Reliton">
+                    <img src="images/trust.png" alt="Trust">
+                    <img src="images/steklo.jpg" alt="Steklo">
+                    <img src="images/oreh.jpg" alt="Oreh">
+                    <img src="images/zerkalo.jpg" alt="Zerkalo">
+                    <img src="images/arr.jpg" alt="ARR">
+                    <img src="images/closs.jpeg" alt="Closs">
+                    <img src="images/sg.jpg" alt="SG">
+                    <img src="images/gribaleva.png" alt="Gribaleva">
+                    <img src="images/samokat.png" alt="Samokat">
+                    <img src="images/dv.png" alt="DV">
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== КАРУСЕЛЬ 3 ===== -->
+        <div class="carousel-wrapper no-title">
+            <div class="carousel-container" id="carousel3">
+                <div class="carousel-track">
+                    <img src="images/fsk.png" alt="FSK">
+                    <img src="images/perevod.png" alt="Perevod">
+                    <img src="images/alfa.jpg" alt="Alfa">
+                    <img src="images/strah.png" alt="Strah">
+                    <img src="images/ural.jpg" alt="Ural">
+                    <img src="images/veraniko.png" alt="Veraniko">
+                    <img src="images/acoola.png" alt="Acoola">
+                    <img src="images/skobmir.png" alt="Skobmir">
+                    <img src="images/vodoley.png" alt="Vodoley">
+                    <img src="images/neshkola.png" alt="Neshkola">
+                    <img src="images/ss.png" alt="SS">
+                    <img src="images/centr.png" alt="Centr">
+                    <img src="images/ice.png" alt="Ice">
+                    <img src="images/ipc.png" alt="IPC">
+                    <img src="images/mp.png" alt="MP">
+                    <img src="images/vadim.png" alt="Vadim">
+                    <img src="images/ds.png" alt="DS">
+                    <img src="images/bgd.png" alt="BGD">
+                    <img src="images/ms.png" alt="MS">
+                    <img src="images/la.png" alt="LA">
+                    <img src="images/nv.png" alt="NV">
+                    <img src="images/dudin.png" alt="Dudin">
+                    <img src="images/edshop.png" alt="Edshop">
+                    <img src="images/matklass.png" alt="Matklass">
+                    <img src="images/marks.png" alt="Marks">
+                    <img src="images/askona.png" alt="Askona">
+                    <img src="images/idgroup.png" alt="ID Group">
+                    <img src="images/horsspb.png" alt="Hors SPB">
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center mt-4" style="font-style: italic; color: #888;">
+            Портфолио по запросу.
+        </p>
     </div>
-
 </section>
-
-
 
 <!-- Отзывы -->
 

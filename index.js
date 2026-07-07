@@ -1,3 +1,5 @@
+// index.js — полная версия с 3 отдельными каруселями
+
 import {
     what,
     bio,
@@ -6,486 +8,480 @@ import {
     education,
     experience,
     footer,
-  } from "./data.js";
+    problems,
+    expertise,
+    reviews as reviewsData,
+    logos,
+    services
+} from "./data.js";
 
 import { URLs } from './user-data/urls.js';
-  
-  const { webProjects, softwareProjects, androidProjects, freelanceProjects } =
-    projects;
-  const { medium, gitConnected } = URLs;
-  
-  /**
-   * Fetches blogs from Medium profile.
-   *
-   * @function
-   * @async
-   *
-   * @throws {Error} If there is any error in fetching the blogs from Medium profile.
-   *
-   * @returns {void}
-   */
-  
-  async function fetchBlogsFromMedium(url) {
-    try {
-      const response = await fetch(url);
-      const { items } = await response.json();
-      populateBlogs(items, "blogs");
-    } catch (error) {
-      throw new Error(
-        `Error in fetching the blogs from Medium profile: ${error}`
-      );
-    }
-  }
 
+const { webProjects, softwareProjects, androidProjects, freelanceProjects } = projects;
+const { medium, gitConnected } = URLs;
 
-  async function fetchGitConnectedData(url) {
-    try {
-      const response = await fetch(url);
-      console.log(response);
-      const { basics } = await response.json();
-      // populateBlogs(items, "blogs");
-      mapBasicResponse(basics);
-    } catch (error) {
-      throw new Error(
-        `Error in fetching the blogs from git connected: ${error}`
-      );
-    }
-  }
+// ============================================================
+// 1. РЕНДЕР ПРОБЛЕМ
+// ============================================================
+function renderProblems() {
+    const container = document.querySelector('#problems .row.g-4');
+    if (!container) return;
 
-  function mapBasicResponse(basics) {
-    const {
-      name,
-      label,
-      image,
-      email,
-      phone,
-      url,
-      summary,
-      profiles,
-      headline,
-      blog,
-      yearsOfExperience,
-      username,
-      locationAsString,
-      region,
-      karma,
-      id,
-      followers,
-      following,
-      picture,
-      website
-  } = basics;
-  
-  // added title of page
-    window.parent.document.title = name;
-  }
-  
-  /**
-   * Populates bio to the HTML page.
-   *
-   * @function
-   *
-   * @param {Array} items - An array of objects that contain bio information.
-   * @param {string} id - The id of the HTML element to which bio will be appended.
-   *
-   * @returns {void}
-   */
-  
-  function populateBio(items, id) {
-    const bioTag = document.getElementById(id);
-    items.forEach((bioItem) => {
-      const p = getElement("p", null);
-      p.innerHTML = bioItem;
-      bioTag.append(p);
-    });
-  }
-  
-  /**
-   * Populates skills to the HTML page.
-   *
-   * @function
-   *
-   * @param {Array} items - An array of objects that contain skill information.
-   * @param {string} id - The id of the HTML element to which skills will be appended.
-   *
-   * @returns {void}
-   */
-  
-  function populateSkills(items, id) {
-    const skillsTag = document.getElementById(id);
-    items.forEach(({ skillName, color, percentage }) => {
-      const h3 = getElement("h4", null);
-      h3.innerHTML = skillName;
-  
-      const divProgress = getElement("div", "progress");
-      const divProgressBar = getElement("div", `progress-bar color-${color}`);
-      divProgressBar.style = `width: ${percentage}%`;
-      divProgress.append(divProgressBar);
-  
-      const divProgressWrap = getElement("div", "progress-wrap");
-      divProgressWrap.append(h3, divProgress);
-  
-      const divAnimateBox = getElement("div", "col-md-6 animate-box");
-      divAnimateBox.append(divProgressWrap);
-  
-      skillsTag.append(divAnimateBox);
-    });
-  }
-  
-  /**
-   * Populates projects to the HTML page.
-   *
-   * @function
-   *
-   * @param {Array} items - An array of objects that contain project information.
-   * @param {string} id - The id of the HTML element to which projects will be appended.
-   *
-   * @returns {void}
-   */
-  
-  function populateProjects(items, id) {
-    let projectdesign = document.getElementById(id);
-  
-    let h4 = document.createElement("h4");
-    h4.className = "project-heading";
-  
-    let a = document.createElement("div");
-    // a.target = "_blank";
-  
-    let img = document.createElement("img");
-    img.className = "img-fluid";
-  
-    let divResumeContentLeft = document.createElement("div");
-    divResumeContentLeft.className = "resume-content";
-    divResumeContentLeft.id = "left-div";
-    divResumeContentLeft.append(img);
-  
-    let divResumeContentRight = document.createElement("div");
-    divResumeContentRight.className = "resume-content";
-    divResumeContentRight.id = "right-div";
-  
-    let p = document.createElement("p");
-    p.className = "project-description";
-  
-    let divSpan = document.createElement("div");
-  
-    let divSubHeading = document.createElement("div");
-    divSubHeading.className = "sub-heading";
-    divSubHeading.append(p);
-    divSubHeading.append(divSpan);
-    divResumeContentRight.append(divSubHeading);
-  
-    let divResumeItem = document.createElement("div");
-    divResumeItem.className = "resume-item";
-    divResumeItem.append(divResumeContentLeft);
-    divResumeItem.append(divResumeContentRight);
-    a.append(divResumeItem);
-  
-    let divProjectCard = document.createElement("div");
-    divProjectCard.className = "project-card";
-    divProjectCard.append(a);
-  
-    let li = document.createElement("li");
-    li.append(divProjectCard);
-  
-    let hr = document.createElement("hr");
-  
-    for (let i = 0; i < items.length; i++) {
-      // h4.innerHTML = items[i].projectName;
-      // a.href = items[i].preview;
-  
-      img.src = items[i].image;
-  
-      p.innerHTML = items[i].summary;
-  
-      divSpan.innerHTML = "";
-      for (let k = 0; k < items[i].techStack.length; k++) {
-        let span = document.createElement("span");
-        span.className = "badge badge-secondary";
-        span.innerHTML = items[i].techStack[k];
-        divSpan.append(span);
-      }
-  
-      projectdesign.append(li.cloneNode(true));
-  
-      if (i != items.length - 1) {
-        projectdesign.append(hr.cloneNode(true));
-      }
-    }
-  }
-  
-  /**
-   * Creates and populates a list of blog posts with specified properties
-   *
-   * @function
-   *
-   * @param {Array} items - An array of objects, each representing a blog post
-   * @param {string} id - The ID of the parent element where the list of posts will be appended
-   *
-   * @returns {undefined}
-   */
-  
-  function populateBlogs(items, id) {
-    const projectdesign = document.getElementById(id);
-    const count = 3;
-  
-    for (let i = 0; i < count; i++) {
-      const h4 = document.createElement("h4");
-      h4.className = "project-heading";
-      h4.innerHTML = items[i].title;
-  
-      const a = document.createElement("a");
-      a.href = items[i].link;
-      a.target = "_blank";
-      a.append(h4);
+    const problemItems = problems || [
+        { icon: '📦', title: 'Ручной ввод данных', text: 'Менеджеры ежедневно переносят информацию между маркетплейсами, CRM и учетной системой.' },
+        { icon: '📊', title: 'Нет полной аналитики', text: 'Продажи, остатки, возвраты и прибыль находятся в разных сервисах.' },
+        { icon: '⚠️', title: 'Ошибки интеграций', text: 'Заказы теряются, остатки расходятся, сотрудники исправляют ошибки вручную.' },
+        { icon: '⚙️', title: 'Готовые решения не подходят', text: 'Типовые сервисы не учитывают особенности вашего бизнеса.' },
+        { icon: '💰', title: 'Потеря прибыли', text: 'Ошибки в остатках и ценообразовании приводят к финансовым потерям.' },
+        { icon: '🚀', title: 'Медленный рост', text: 'Без автоматизации сложно масштабировать бизнес и увеличивать оборот.' }
+    ];
 
-      const pubDateEle = document.createElement('p');
-      pubDateEle.className = 'publish-date';
-      pubDateEle.innerHTML = getBlogDate(items[i].pubDate);
-      a.append(pubDateEle);
-  
-      const divResumeContentRight = document.createElement("div");
-      divResumeContentRight.className = "resume-content";
-      divResumeContentRight.id = "right-div";
-  
-      const p = document.createElement("p");
-      p.className = "project-description";
-      const html = items[i].content;
-      const [, doc] = /<p>(.*?)<\/p>/g.exec(html) || [];
-      p.innerHTML = doc;
-  
-      const divSpan = document.createElement("div");
-      for (const category of items[i].categories) {
-        const span = document.createElement("span");
-        span.className = "badge badge-secondary";
-        span.innerHTML = category;
-        divSpan.append(span);
-      }
-  
-      const divSubHeading = document.createElement("div");
-      divSubHeading.className = "sub-heading";
-      divSubHeading.append(p, divSpan);
-      divResumeContentRight.append(divSubHeading);
-  
-      const divResumeItem = document.createElement("div");
-      divResumeItem.className = "resume-item";
-      divResumeItem.append(divResumeContentRight);
-      a.append(divResumeItem);
-  
-      const divProjectCard = document.createElement("div");
-      divProjectCard.className = "project-card";
-      divProjectCard.append(a);
-  
-      const li = document.createElement("li");
-      li.append(divProjectCard);
-      projectdesign.append(li);
-  
-      if (i !== count - 1) {
-        projectdesign.append(document.createElement("hr"));
-      }
+    container.innerHTML = problemItems.map((p, index) => `
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="${index * 100}">
+            <div class="card-custom">
+                <h4>${p.icon} ${p.title}</h4>
+                <p>${p.text}</p>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ============================================================
+// 2. РЕНДЕР ЭКСПЕРТИЗЫ (SKILLS)
+// ============================================================
+function renderSkills() {
+    const container = document.querySelector('#skills .row.g-4');
+    if (!container) return;
+
+    const skillItems = expertise || skills.map(s => ({
+        name: s.title || s.skillName,
+        desc: s.skillName || s.title,
+        icon: getSkillIcon(s.title || '')
+    }));
+
+    const icons = ['🔗', '📊', '💻', '☁️', '🗄️', '📈'];
+
+    container.innerHTML = skillItems.map((s, index) => `
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="${index * 100}">
+            <div class="skill-card">
+                <div class="icon">${s.icon || icons[index] || '⚡'}</div>
+                <h4>${s.name}</h4>
+                <p>${s.desc}</p>
+            </div>
+        </div>
+    `).join('');
+}
+
+function getSkillIcon(title) {
+    const map = {
+        'API': '🔗',
+        'Дашборд': '📊',
+        'Разработка': '💻',
+        'Сервер': '☁️',
+        'База': '🗄️',
+        'Архитектура': '📈',
+        'Интеграция': '🔗'
+    };
+    for (const [key, value] of Object.entries(map)) {
+        if (title.includes(key)) return value;
     }
-  }
-  
-  /**
-   * Populate the HTML timeline with items.
-   * @param {Array} items - An array of objects that represent the timeline items.
-   * @param {string} id - The id of the main container element in the HTML.
-   * @property {string} items[].subtitle - The subtitle of the timeline item.
-   * @property {string} items[].duration - The duration of the timeline item.
-   * @property {string} items[].title - The title of the timeline item.
-   * @property {Array} items[].details - An array of details for the timeline item.
-   * @property {Array} items[].tags - An array of tags for the timeline item.
-   * @property {string} items[].icon - The name of the font awesome icon to use.
-   */
-  function populateExp_Edu(items, id) {
-    let mainContainer = document.getElementById(id);
-  
-    for (let i = 0; i < items.length; i++) {
-      let spanTimelineSublabel = document.createElement("span");
-      spanTimelineSublabel.className = "timeline-sublabel";
-      spanTimelineSublabel.innerHTML = items[i].subtitle;
-  
-      let spanh2 = document.createElement("span");
-      spanh2.innerHTML = items[i].duration;
-  
-      let h2TimelineLabel = document.createElement("h2");
-      h2TimelineLabel.innerHTML = items[i].title;
-      h2TimelineLabel.append(spanh2);
-  
-      let divTimelineLabel = document.createElement("div");
-      divTimelineLabel.className = "timeline-label";
-      divTimelineLabel.append(h2TimelineLabel);
-      divTimelineLabel.append(spanTimelineSublabel);
-  
-      for (let j = 0; j < items[i].details.length; j++) {
-        let pTimelineText = document.createElement("p");
-        pTimelineText.className = "timeline-text";
-        pTimelineText.innerHTML = "&blacksquare; " + items[i].details[j];
-        divTimelineLabel.append(pTimelineText);
-      }
-  
-      let divTags = document.createElement("div");
-      for (let j = 0; j < items[i].tags.length; j++) {
-        let spanTags = document.createElement("span");
-        spanTags.className = "badge badge-secondary";
-        spanTags.innerHTML = items[i].tags[j];
-        divTags.append(spanTags);
-      }
-      divTimelineLabel.append(divTags);
-  
-      let iFa = document.createElement("i");
-      iFa.className = "fa fa-" + items[i].icon;
-  
-      let divTimelineIcon = document.createElement("div");
-      divTimelineIcon.className = "timeline-icon color-2";
-      divTimelineIcon.append(iFa);
-  
-      let divTimelineEntryInner = document.createElement("div");
-      divTimelineEntryInner.className = "timeline-entry-inner";
-      divTimelineEntryInner.append(divTimelineIcon);
-      divTimelineEntryInner.append(divTimelineLabel);
-  
-      let article = document.createElement("article");
-      article.className = "timeline-entry animate-box";
-      article.append(divTimelineEntryInner);
-  
-      mainContainer.append(article);
+    return '⚡';
+}
+
+// ============================================================
+// 3. РЕНДЕР КЛИЕНТОВ (3 ОТДЕЛЬНЫЕ КАРУСЕЛИ)
+// ============================================================
+function renderClientsCarousel() {
+    const container = document.querySelector('.carousel-container');
+    if (!container) {
+        renderClientsStatic();
+        return;
     }
-  
-    let divTimelineIcon = document.createElement("div");
-    divTimelineIcon.className = "timeline-icon color-2";
-  
-    let divTimelineEntryInner = document.createElement("div");
-    divTimelineEntryInner.className = "timeline-entry-inner";
-    divTimelineEntryInner.append(divTimelineIcon);
-  
-    let article = document.createElement("article");
-    article.className = "timeline-entry begin animate-box";
-    article.append(divTimelineEntryInner);
-  
-    mainContainer.append(article);
-  }
-  
-  /**
-   * Populate links in the specified footer section with provided data.
-   *
-   * @param {Array} items - Array of objects containing data for links
-   * @param {String} id - Id of the footer section in which the links will be populated
-   *
-   * @return {undefined}
-   */
-  function populateLinks(items, id) {
-    let footer = document.getElementById(id);
-  
-    items.forEach(function (item) {
-      if (item.label !== "copyright-text") {
-        let span = document.createElement("span");
-        span.className = "col";
-  
-        let p = document.createElement("p");
-        p.className = "col-title";
-        p.innerHTML = item.label;
-        span.append(p);
-  
-        let nav = document.createElement("nav");
-        nav.className = "col-list";
-  
-        let ul = document.createElement("ul");
-        item.data.forEach(function (data) {
-          let li = document.createElement("li");
-          let a = document.createElement("a");
-          if (data.link) {
-            a.href = data.link;
-            a.target = "_blank";
-          }
-          if (data.func) {
-            a.setAttribute("onclick", data.func);
-          }
-          a.innerHTML = data.text;
-  
-          li.append(a);
-          ul.append(li);
+    initCarousels();
+}
+
+// Статический блок клиентов (запасной вариант)
+function renderClientsStatic() {
+    const container = document.querySelector('#clients .row.g-4');
+    if (!container) return;
+
+    const clientLogos = logos || [
+        'alfa.jpg', 'mm.png', 'rawlife.jpg', 'medma.jpg'
+    ];
+
+    container.innerHTML = clientLogos.slice(0, 12).map(logo => `
+        <div class="col-6 col-md-3" data-aos="fade-up">
+            <img src="images/${logo}" class="img-fluid client-logo" alt="Клиент">
+        </div>
+    `).join('');
+}
+
+// ============================================================
+// 4. 3 ОТДЕЛЬНЫЕ КАРУСЕЛИ С КЛИЕНТАМИ
+// ============================================================
+// ============================================================
+// 4. 3 ОТДЕЛЬНЫЕ КАРУСЕЛИ (автопрокрутка с остановкой при наведении)
+// ============================================================
+function initCarousels() {
+    const carousels = document.querySelectorAll('.carousel-container');
+
+    carousels.forEach((container) => {
+        const track = container.querySelector('.carousel-track');
+        const dotsContainer = container.querySelector('.carousel-dots');
+        const images = track.querySelectorAll('img');
+        let currentSlide = 0;
+        let autoplayInterval = null;
+        const totalSlides = images.length;
+
+        // Сколько элементов видно на экране
+        function getVisibleCount() {
+            const width = window.innerWidth;
+            if (width < 576) return 2;
+            if (width < 992) return 3;
+            if (width < 1200) return 4;
+            return 4;
+        }
+
+        let visibleCount = getVisibleCount();
+
+        // Создаём точки
+        function createDots() {
+            const count = Math.ceil(totalSlides / visibleCount);
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const dot = document.createElement('span');
+                dot.classList.add('dot');
+                if (i === 0) dot.classList.add('active');
+                dot.dataset.index = i;
+                dot.addEventListener('click', () => {
+                    stopAutoplay();
+                    goToSlide(i);
+                    startAutoplay();
+                });
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        // Переключение слайда
+        function goToSlide(index) {
+            const maxSlide = Math.ceil(totalSlides / visibleCount) - 1;
+            if (index < 0) index = maxSlide;
+            if (index > maxSlide) index = 0;
+            currentSlide = index;
+
+            const offset = currentSlide * (100 / visibleCount);
+            track.style.transform = `translateX(-${offset}%)`;
+
+            const dots = dotsContainer.querySelectorAll('.dot');
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        // Следующий слайд
+        function nextSlide() {
+            const maxSlide = Math.ceil(totalSlides / visibleCount) - 1;
+            goToSlide(currentSlide >= maxSlide ? 0 : currentSlide + 1);
+        }
+
+        // Автопрокрутка
+        function startAutoplay() {
+            clearInterval(autoplayInterval);
+            autoplayInterval = setInterval(nextSlide, 2500);
+        }
+
+        function stopAutoplay() {
+            clearInterval(autoplayInterval);
+        }
+
+        // Обновление при изменении размера окна
+        function handleResize() {
+            const newVisible = getVisibleCount();
+            if (newVisible !== visibleCount) {
+                visibleCount = newVisible;
+                createDots();
+                goToSlide(0);
+            }
+        }
+
+        // ===== НАВЕДЕНИЕ: останавливаем, когда мышь на карусели =====
+        container.addEventListener('mouseenter', () => {
+            stopAutoplay();                    // ← останавливаем при наведении
         });
-        nav.append(ul);
-        span.append(nav);
-        footer.append(span);
-      }
-  
-      if (item.label === "copyright-text") {
-        let div = document.createElement("div");
-        div.className = "copyright-text no-print";
-        item.data.forEach(function (copyright) {
-          let p = document.createElement("p");
-          p.innerHTML = copyright;
-          div.append(p);
+
+        container.addEventListener('mouseleave', () => {
+            startAutoplay();                   // ← запускаем когда убрали мышь
         });
-        footer.append(div);
-      }
+
+        // Обновление при ресайзе
+        window.removeEventListener('resize', handleResize);
+        window.addEventListener('resize', handleResize);
+
+        // Инициализация
+        visibleCount = getVisibleCount();
+        createDots();
+        goToSlide(0);
+        
+        // ===== ЗАПУСКАЕМ АВТОПРОКРУТКУ СРАЗУ =====
+        startAutoplay();
     });
-  }
-  
-  /**
-   * Creates a new element with specified tag name and class name.
-   *
-   * @param {string} tagName - The tag name of the element.
-   * @param {string} className - The class name of the element.
-   *
-   * @return {HTMLElement} The newly created element.
-   */
-  function getElement(tagName, className) {
-    let item = document.createElement(tagName);
-    item.className = className;
-    return item;
-  }
+}
+// ============================================================
+// 5. РЕНДЕР ОТЗЫВОВ
+// ============================================================
+function renderReviews() {
+    const container = document.querySelector('#reviews .row.g-4');
+    if (!container) return;
 
-  function getBlogDate(publishDate) {
-    const elapsed = Date.now() - Date.parse(publishDate);
-  
-    // Time conversions in milliseconds
-    const msPerSecond = 1000;
-    const msPerMinute = msPerSecond * 60;
-    const msPerHour = msPerMinute * 60;
-    const msPerDay = msPerHour * 24;
-    const msPerMonth = msPerDay * 30;
-    const msPerYear = msPerDay * 365;
-  
-    if (elapsed < msPerMinute) {
-      const seconds = Math.floor(elapsed / msPerSecond);
-      return `${seconds} seconds ago`;
-    } else if (elapsed < msPerHour) {
-      const minutes = Math.floor(elapsed / msPerMinute);
-      return `${minutes} minutes ago`;
-    } else if (elapsed < msPerDay) {
-      const hours = Math.floor(elapsed / msPerHour);
-      return `${hours} hours ago`;
-    } else if (elapsed < msPerMonth) {
-      const days = Math.floor(elapsed / msPerDay);
-      return (days == 1) ? `${days} day ago` : `${days} days ago`;
-    } else if (elapsed < msPerYear) {
-      const months = Math.floor(elapsed / msPerMonth);
-      return (months == 1) ? `${months} month ago` : `${months} months ago`;
-    } else {
-      const years = Math.floor(elapsed / msPerYear);
-      return (years == 1) ? `${years} year ago` : `${years} years ago`;
+    const reviewItems = reviewsData || [];
+
+    container.innerHTML = reviewItems.map((r, index) => `
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="${index * 100}">
+            <div class="review-card">
+                <div class="stars">${'★'.repeat(r.rating || 5)}</div>
+                <h5>${r.name}</h5>
+                <span>${r.position || ''}</span>
+                <p>${r.text}</p>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ============================================================
+// 6. КАЛЬКУЛЯТОР
+// ============================================================
+function initCalculator() {
+    const checkboxes = document.querySelectorAll('.service');
+    const productsInput = document.getElementById('products');
+    const totalPrice = document.getElementById('totalPrice');
+
+    if (!checkboxes.length || !totalPrice) return;
+
+    function updatePrice() {
+        let sum = 0;
+        checkboxes.forEach(cb => {
+            if (cb.checked) {
+                sum += parseInt(cb.value) || 0;
+            }
+        });
+
+        const products = parseInt(productsInput?.value) || 0;
+        if (products > 1000) {
+            sum += Math.floor(products / 1000) * 5000;
+        }
+
+        totalPrice.textContent = sum.toLocaleString() + ' ₽';
+
+        const timeEl = document.getElementById('projectTime');
+        if (timeEl) {
+            const selected = document.querySelectorAll('.service:checked');
+            if (selected.length === 0 && products === 0) {
+                timeEl.textContent = 'Срок выполнения появится после расчета';
+            } else {
+                let weeks = 2;
+                if (selected.length > 2) weeks += 2;
+                if (products > 5000) weeks += 2;
+                timeEl.textContent = `⏱ Ориентировочный срок: ${weeks} недель`;
+            }
+        }
     }
-  }
 
-  populateBio(what, "what");
+    checkboxes.forEach(cb => cb.addEventListener('change', updatePrice));
+    if (productsInput) {
+        productsInput.addEventListener('input', updatePrice);
+    }
+    updatePrice();
+}
 
-  // populateBio(bio, "bio");
-  
-  populateSkills(skills, "skills");
-  
-  fetchBlogsFromMedium(medium);
-  fetchGitConnectedData(gitConnected);
-  
-  populateProjects(webProjects, "web-projects");
-  // populateProjects(softwareProjects, "software-projects");
-  // populateProjects(androidProjects, "android-projects");
-  // populateProjects(freelanceProjects, "freelance-projects");
-  
-  // populateExp_Edu(experience, "experience");
-  // populateExp_Edu(education, "education");
-  
-  populateLinks(footer, "footer");
-  
+// ============================================================
+// 7. СЧЕТЧИКИ (АНИМАЦИЯ)
+// ============================================================
+function initCounters() {
+    const counters = document.querySelectorAll('#projectsCount, .stat-card h2');
+    let animated = false;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !animated) {
+                animated = true;
+                document.querySelectorAll('.stat-card h2').forEach((el, index) => {
+                    const text = el.textContent;
+                    const num = parseInt(text);
+                    if (!isNaN(num) && num > 0) {
+                        animateNumber(el, num, index * 200);
+                    }
+                });
+            }
+        });
+    }, { threshold: 0.3 });
+
+    const section = document.querySelector('#advantages');
+    if (section) observer.observe(section);
+}
+
+function animateNumber(el, target, delay) {
+    setTimeout(() => {
+        let current = 0;
+        const step = Math.ceil(target / 40);
+        const interval = setInterval(() => {
+            current += step;
+            if (current >= target) {
+                el.textContent = target + (el.textContent.includes('+') ? '+' : '');
+                clearInterval(interval);
+            } else {
+                el.textContent = current;
+            }
+        }, 30);
+    }, delay);
+}
+
+// ============================================================
+// 8. ФОРМА ОБРАТНОЙ СВЯЗИ
+// ============================================================
+function initContactForm() {
+    const form = document.getElementById('contactForm');
+    if (!form) return;
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name')?.value?.trim() || '';
+        const email = document.getElementById('email')?.value?.trim() || '';
+        const phone = document.getElementById('phone')?.value?.trim() || '';
+        const message = document.getElementById('message')?.value?.trim() || '';
+
+        if (!name || !email || !message) {
+            alert('Пожалуйста, заполните все поля!');
+            return;
+        }
+
+        alert('Спасибо! Мы свяжемся с вами в ближайшее время.');
+        form.reset();
+    });
+}
+
+// ============================================================
+// 9. ЧАТ-ВИДЖЕТ
+// ============================================================
+function initChatWidget() {
+    const button = document.getElementById('chatButton');
+    const window = document.getElementById('chatWindow');
+    const sendBtn = document.getElementById('sendQuickMessage');
+
+    if (!button || !window) return;
+
+    let isOpen = false;
+
+    button.addEventListener('click', () => {
+        isOpen = !isOpen;
+        window.style.display = isOpen ? 'block' : 'none';
+    });
+
+    if (sendBtn) {
+        sendBtn.addEventListener('click', () => {
+            const msg = document.getElementById('quickMessage')?.value?.trim();
+            if (!msg) {
+                alert('Введите сообщение');
+                return;
+            }
+            alert('Сообщение отправлено! Мы ответим вам в ближайшее время.');
+            document.getElementById('quickMessage').value = '';
+            window.style.display = 'none';
+            isOpen = false;
+        });
+    }
+}
+
+// ============================================================
+// 10. ПЛАВНЫЙ СКРОЛЛ
+// ============================================================
+function initSmoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === '#') return;
+
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                const offset = 80;
+                const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }
+        });
+    });
+}
+
+// ============================================================
+// 11. АКТИВНАЯ ССЫЛКА В МЕНЮ
+// ============================================================
+function initActiveNav() {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+
+    if (!sections.length || !navLinks.length) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.id;
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + id) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+    }, { threshold: 0.3 });
+
+    sections.forEach(section => observer.observe(section));
+}
+
+// ============================================================
+// 12. ЗАКРЫТИЕ МЕНЮ НА МОБИЛЬНЫХ
+// ============================================================
+function initMobileMenu() {
+    const toggler = document.querySelector('.navbar-toggler');
+    const menu = document.getElementById('menu');
+    if (!toggler || !menu) return;
+
+    menu.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            if (menu.classList.contains('show')) {
+                toggler.click();
+            }
+        });
+    });
+}
+
+// ============================================================
+// ЗАПУСК ВСЕХ ФУНКЦИЙ
+// ============================================================
+function initApp() {
+    // Инициализация AOS (если подключена)
+    if (typeof AOS !== 'undefined') {
+        AOS.init({
+            duration: 800,
+            once: true,
+            easing: 'ease-out-cubic'
+        });
+    }
+
+    renderProblems();
+    renderSkills();
+    renderClientsCarousel();        // ← 3 отдельные карусели
+    renderReviews();
+    initCalculator();
+    initCounters();
+    initContactForm();
+    initChatWidget();
+    initSmoothScroll();
+    initActiveNav();
+    initMobileMenu();
+
+    console.log('✅ Сайт успешно загружен!');
+}
+
+// Запуск при загрузке страницы
+document.addEventListener('DOMContentLoaded', initApp);
