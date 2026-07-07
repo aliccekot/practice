@@ -1,0 +1,800 @@
+/* ==========================
+   Общие стили
+========================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Corsa Grotesk', sans-serif !important;
+    color: #222;
+    background: #f7f8fc;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ==========================
+        Navbar (полупрозрачная + зернистость)
+========================== */
+
+/* ===== САМА ШАПКА (основной контейнер) ===== */
+/* ===== САМА ШАПКА (основной контейнер) ===== */
+.navbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    z-index: 9999 !important;
+    padding: 15px 0;
+    transition: .3s;
+    background: rgba(255, 255, 255, 0.2) !important;  /* ← изменил с 0.6 на 0.2 */
+    backdrop-filter: blur(12px);  /* ← добавил размытие для читаемости */
+    -webkit-backdrop-filter: blur(12px);
+    overflow: hidden;
+}
+
+/* ===== СЛОЙ С ЗЕРНИСТОСТЬЮ (псевдоэлемент перед контентом) ===== */
+.navbar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+}
+
+/* ===== КОНТЕЙНЕР С КОНТЕНТОМ ШАПКИ (чтобы текст был поверх зерна) ===== */
+.navbar .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* ===== ЛОГОТИП (название компании) ===== */
+.navbar-brand {
+    font-size: 35px;
+    font-weight: 900;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+    color: #0147af !important;
+}
+
+/* ===== ССЫЛКИ В МЕНЮ (пункты навигации) ===== */
+.nav-link {
+    font-weight: 500;
+    padding-top: 20px !important;
+    padding-bottom: 8px !important;
+    color: #0147af  !important;
+    margin-left: 10px;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+/* ===== ССЫЛКИ В МЕНЮ ПРИ НАВЕДЕНИИ ===== */
+.nav-link:hover {
+    color: #0147af  !important;
+}
+
+/* ===== КНОПКА В ШАПКЕ (прозрачная с обводкой) ===== */
+.btn-warning {
+    background: transparent !important;
+    border: 2px solid #0147af !important;
+    color: #0147af  !important;
+    border-radius: 27px !important;
+    padding: 8px 23px !important;
+    font-size: 15px !important;
+    font-weight: 600;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+    transition: all 0.3s ease;
+    width: auto !important;
+    display: inline-block !important;
+    margin-left: 100px !important;
+}
+
+/* ===== КНОПКА ПРИ НАВЕДЕНИИ ===== */
+.btn-warning:hover {
+    background: #11294d;
+    color: #fff;
+    box-shadow: 0 8px 8px rgba(17, 41, 40, 0.3);
+}
+
+/* ==========================
+        Hero
+========================== */
+
+.hero {
+    padding-top: 150px;
+    padding-bottom: 120px;
+    background: #a3c8ff !important;
+;
+}
+
+.hero h1 {
+    font-size: 58px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 25px;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #666;
+    margin-bottom: 35px;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.hero img {
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+
+/* ==========================
+        Sections
+========================== */
+
+.section {
+    padding: 110px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #777;
+    max-width: 760px;
+    margin: auto;
+    margin-bottom: 60px;
+    font-size: 18px;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+/* ==========================
+      Cards
+========================== */
+
+.card-custom {
+    background: white;
+    border-radius: 18px;
+    padding: 35px;
+    transition: .35s;
+    height: 100%;
+    box-shadow: 0 8px 30px rgba(0,0,0,.06);
+}
+
+.card-custom:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,.10);
+}
+
+.card-custom h4 {
+    margin-bottom: 18px;
+    font-size: 24px;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.card-custom p {
+    color: #666;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+/* ==========================
+      Statistics
+========================== */
+
+.stat-card {
+    background: white;
+    border-radius: 20px;
+    padding: 45px 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.05);
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-10px);
+}
+
+.stat-card h2 {
+    color: #c59b44;
+    font-size: 50px;
+    font-weight: 700;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.stat-card p {
+    margin-top: 15px;
+    color: #666;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+/* ==========================
+      Skills
+========================== */
+
+.skill-card {
+    background: white;
+    border-radius: 18px;
+    padding: 35px;
+    text-align: center;
+    height: 100%;
+    transition: .3s;
+    box-shadow: 0 8px 30px rgba(0,0,0,.05);
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+}
+
+.skill-card .icon {
+    font-size: 52px;
+    margin-bottom: 25px;
+}
+
+.skill-card h4 {
+    margin-bottom: 20px;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.skill-card p {
+    color: #666;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+/* ==========================
+      Calculator
+========================== */
+
+.calculator {
+    background: white;
+    padding: 50px;
+    border-radius: 24px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.06);
+}
+
+.form-check {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.form-check-input {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+}
+
+.form-check-label {
+    margin-left: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.form-control {
+    border-radius: 14px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: #caa34c;
+}
+
+.result-box {
+    background: #faf8f3;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+.result-box h2 {
+    font-size: 46px;
+    color: #caa34c;
+    margin: 15px 0;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+/* ==========================
+      Reviews
+========================== */
+
+.review-card {
+    background: white;
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.05);
+    transition: .3s;
+    height: 100%;
+}
+
+.review-card:hover {
+    transform: translateY(-10px);
+}
+
+.review-card h5 {
+    margin-top: 20px;
+    margin-bottom: 5px;
+    font-weight: 700;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.review-card span {
+    color: #888;
+    font-size: 15px;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.review-card p {
+    margin-top: 20px;
+    color: #555;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.stars {
+    color: #f2b600;
+    font-size: 22px;
+}
+
+/* ==========================
+      Contacts
+========================== */
+
+.contact-card {
+    background: white;
+    padding: 40px;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.05);
+    height: 100%;
+}
+
+.contact-card h4 {
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    font-size: 18px;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.contact-form {
+    background: white;
+    padding: 45px;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.05);
+}
+
+.contact-form h4 {
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.contact-form .form-control {
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.contact-form .btn {
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+/* ==========================
+      Footer (подвал сайта)
+========================== */
+
+footer {                                                          /* сам подвал */
+    background: #1d1d1d;                                          /* тёмно-серый фон */
+    color: white;                                                 /* белый цвет текста */
+    padding: 80px 0 30px;                                         /* отступы: сверху 80px, по бокам 0, снизу 30px */
+}
+
+footer h4,                                                        /* заголовки 4-го уровня в футере */
+footer h5 {                                                       /* заголовки 5-го уровня в футере */
+    margin-bottom: 20px;                                          /* отступ снизу 20px */
+    font-family: 'Corsa Grotesk', sans-serif !important;          /* шрифт Corsa Grotesk */
+}
+
+footer h4 {                                                       /* заголовок бренда (самый большой) */
+    font-size: 80px !important;                                   /* размер шрифта 80px */
+    font-weight: 900 !important;                                  /* жирность 900 (очень жирный) */
+}
+
+footer p {                                                        /* обычный текст в футере */
+    font-family: 'Corsa Grotesk', sans-serif !important;          /* шрифт Corsa Grotesk */
+}
+
+.footer-links {                                                   /* список ссылок в футере */
+    list-style: none;                                             /* убираем маркеры (точки) у списка */
+    padding: 0;                                                   /* убираем внутренние отступы */
+}
+
+.footer-links li {                                                /* каждый пункт списка */
+    margin-bottom: 12px;                                          /* отступ снизу между пунктами 12px */
+}
+
+.footer-links a {                                                 /* ссылки внутри списка */
+    color: #ddd;                                                  /* светло-серый цвет ссылок */
+    transition: .3s;                                              /* плавное изменение свойств за 0.3 секунды */
+    font-family: 'Corsa Grotesk', sans-serif !important;          /* шрифт Corsa Grotesk */
+}
+
+.footer-links a:hover {                                           /* ссылки при наведении курсора */
+    color: #d6ae58;                                               /* золотистый цвет при наведении */
+}
+
+footer hr {                                                       /* разделительная линия в футере */
+    margin: 40px 0 25px;                                          /* отступы: сверху 40px, по бокам 0, снизу 25px */
+    border-color: #444;                                           /* цвет линии (тёмно-серый) */
+}
+/* ==========================
+      Chat Widget
+========================== */
+
+#chatWidget {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    z-index: 9999;
+}
+
+#chatButton {
+    width: 70px;
+    height: 70px;
+    border: none;
+    border-radius: 50%;
+    background: #d6ae58;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+#chatWindow {
+    display: none;
+    width: 320px;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.18);
+    margin-bottom: 20px;
+}
+
+#chatWindow h5 {
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+#chatWindow textarea {
+    width: 100%;
+    resize: none;
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+#chatWindow .btn {
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+/* ===================================
+        Animation
+=================================== */
+
+.fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all .7s ease;
+}
+
+.fade-up.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-custom,
+.skill-card,
+.review-card,
+.stat-card {
+    transition: all .35s ease;
+}
+
+.card-custom:hover,
+.skill-card:hover,
+.review-card:hover,
+.stat-card:hover {
+    transform: translateY(-10px);
+}
+
+/* ==========================
+        Responsive
+========================== */
+
+@media (max-width: 1200px) {
+    .hero h1 {
+        font-size: 48px;
+    }
+    .section-title {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 992px) {
+    .hero {
+        padding-top: 130px;
+        text-align: center;
+    }
+    .hero img {
+        margin-top: 50px;
+    }
+    .hero h1 {
+        font-size: 42px;
+    }
+    .navbar-nav {
+        margin-top: 20px;
+        text-align: center;
+    }
+    .navbar .btn {
+        margin-top: 20px;
+        width: 100%;
+    }
+    .section {
+        padding: 80px 0;
+    }
+    .calculator {
+        padding: 30px;
+    }
+    .contact-card {
+        margin-bottom: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 34px;
+    }
+    .hero p {
+        font-size: 17px;
+    }
+    .section-title {
+        font-size: 30px;
+    }
+    .section-subtitle {
+        font-size: 16px;
+    }
+    .card-custom {
+        padding: 25px;
+    }
+    .skill-card {
+        padding: 25px;
+    }
+    .review-card {
+        padding: 25px;
+    }
+    .contact-card {
+        padding: 30px;
+    }
+    .contact-form {
+        padding: 30px;
+    }
+    .result-box h2 {
+        font-size: 36px;
+    }
+    #chatWidget {
+        right: 15px;
+        bottom: 15px;
+    }
+    #chatButton {
+        width: 60px;
+        height: 60px;
+        font-size: 26px;
+    }
+    #chatWindow {
+        width: 290px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero {
+        padding-top: 110px;
+    }
+    .hero h1 {
+        font-size: 30px;
+    }
+    .btn {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    .hero .btn {
+        display: block;
+    }
+    .navbar-brand {
+        font-size: 20px;
+    }
+    .section {
+        padding: 70px 0;
+    }
+    .stat-card h2 {
+        font-size: 36px;
+    }
+    footer {
+        text-align: center;
+    }
+    footer .col-lg-4 {
+        margin-bottom: 35px;
+    }
+}
+
+/* ==========================
+      3 КАРУСЕЛИ С КЛИЕНТАМИ
+========================== */
+
+.carousel-wrapper {
+    margin-bottom: 15px;
+    padding: 10px 0;
+}
+
+.carousel-wrapper.no-title {
+    margin-top: -5px;
+}
+
+.carousel-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #11294d;
+    margin-bottom: 12px;
+    text-align: center;
+    font-family: 'Corsa Grotesk', sans-serif !important;
+}
+
+.carousel-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f0f0f0;
+    padding: 15px 0;
+    cursor: pointer;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 12px;
+    transition: transform 0.8s ease-in-out;
+    padding: 0 20px;
+}
+
+.carousel-track img {
+    min-width: 220px;
+    max-width: 250px;
+    height: 110px;
+    object-fit: contain;
+    flex-shrink: 0;
+    background: white;
+    padding: 14px 22px;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: all 0.3s ease;
+}
+
+.carousel-track img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.carousel-dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ddd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.carousel-dots .dot.active {
+    background: #0066ff;
+    transform: scale(1.2);
+}
+
+.carousel-dots .dot:hover {
+    background: #0066ff;
+    opacity: 0.7;
+}
+
+/* ===== АДАПТИВ ДЛЯ КАРУСЕЛЕЙ ===== */
+@media (max-width: 1200px) {
+    .carousel-track img {
+        min-width: 180px;
+        max-width: 200px;
+        height: 90px;
+        padding: 12px 18px;
+    }
+}
+
+@media (max-width: 992px) {
+    .carousel-track img {
+        min-width: 150px;
+        max-width: 170px;
+        height: 80px;
+        padding: 10px 16px;
+    }
+    .carousel-track {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .carousel-track img {
+        min-width: 120px;
+        max-width: 140px;
+        height: 70px;
+        padding: 8px 12px;
+    }
+    .carousel-track {
+        padding: 0 15px;
+        gap: 8px;
+    }
+    .carousel-title {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .carousel-wrapper {
+        margin-bottom: 10px;
+        padding: 8px 0;
+    }
+    .carousel-track img {
+        min-width: 90px;
+        max-width: 100px;
+        height: 55px;
+        padding: 6px 10px;
+    }
+    .carousel-track {
+        padding: 0 10px;
+        gap: 6px;
+    }
+    .carousel-title {
+        font-size: 18px;
+    }
+    .carousel-dots {
+        margin-top: 8px;
+    }
+}
