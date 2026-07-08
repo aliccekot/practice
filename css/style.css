@@ -128,7 +128,7 @@ background: radial-gradient(circle,rgba(156, 195, 255, 1) 35%, rgba(185, 206, 20
 }
 
 .hero-container {
-    min-height: 750px; /* Высота контейнера */
+    min-height: 730px; /* Высота контейнера */
     position: relative; /* Основа для нижнего блока */
 }
 
