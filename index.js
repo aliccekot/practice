@@ -15,6 +15,7 @@ import {
     services
 } from "./data.js";
 
+
 import { URLs } from './user-data/urls.js';
 
 const { webProjects, softwareProjects, androidProjects, freelanceProjects } = projects;
@@ -24,15 +25,12 @@ const { medium, gitConnected } = URLs;
 // 1. РЕНДЕР ПРОБЛЕМ
 // ============================================================
 function renderProblems() {
-    const container = document.querySelector('#problems .row.g-4');
+    const container = document.querySelector('#problems .row');
     if (!container) return;
-
-
-    container.innerHTML = problemItems.map((p, index) => `
-        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="${index * 100}">
+    container.innerHTML = problems.map(item => `
+        <div class="col-lg-4">
             <div class="card-custom">
-                <h4>${p.icon} ${p.title}</h4>
-                <p>${p.text}</p>
+                <h4>${item.text}</h4>
             </div>
         </div>
     `).join('');
@@ -109,10 +107,7 @@ function renderClientsStatic() {
 }
 
 // ============================================================
-// 4. 3 ОТДЕЛЬНЫЕ КАРУСЕЛИ С КЛИЕНТАМИ
-// ============================================================
-// ============================================================
-// 4. 3 ОТДЕЛЬНЫЕ КАРУСЕЛИ (автопрокрутка с остановкой при наведении)
+// 4. КАРУСЕЛИ (исправленная)
 // ============================================================
 function initCarousels() {
     const carousels = document.querySelectorAll('.carousel-container');
@@ -120,23 +115,24 @@ function initCarousels() {
     carousels.forEach((container) => {
         const track = container.querySelector('.carousel-track');
         const dotsContainer = container.querySelector('.carousel-dots');
+        if (!track || !dotsContainer) return; // если нет точек – пропускаем
+
         const images = track.querySelectorAll('img');
+        if (images.length === 0) return;
+
         let currentSlide = 0;
         let autoplayInterval = null;
         const totalSlides = images.length;
 
-        // Сколько элементов видно на экране
         function getVisibleCount() {
             const width = window.innerWidth;
             if (width < 576) return 2;
             if (width < 992) return 3;
-            if (width < 1200) return 4;
             return 4;
         }
 
         let visibleCount = getVisibleCount();
 
-        // Создаём точки
         function createDots() {
             const count = Math.ceil(totalSlides / visibleCount);
             dotsContainer.innerHTML = '';
@@ -154,7 +150,6 @@ function initCarousels() {
             }
         }
 
-        // Переключение слайда
         function goToSlide(index) {
             const maxSlide = Math.ceil(totalSlides / visibleCount) - 1;
             if (index < 0) index = maxSlide;
@@ -170,13 +165,11 @@ function initCarousels() {
             });
         }
 
-        // Следующий слайд
         function nextSlide() {
             const maxSlide = Math.ceil(totalSlides / visibleCount) - 1;
             goToSlide(currentSlide >= maxSlide ? 0 : currentSlide + 1);
         }
 
-        // Автопрокрутка
         function startAutoplay() {
             clearInterval(autoplayInterval);
             autoplayInterval = setInterval(nextSlide, 2500);
@@ -186,7 +179,6 @@ function initCarousels() {
             clearInterval(autoplayInterval);
         }
 
-        // Обновление при изменении размера окна
         function handleResize() {
             const newVisible = getVisibleCount();
             if (newVisible !== visibleCount) {
@@ -196,25 +188,17 @@ function initCarousels() {
             }
         }
 
-        // ===== НАВЕДЕНИЕ: останавливаем, когда мышь на карусели =====
-        container.addEventListener('mouseenter', () => {
-            stopAutoplay();                    // ← останавливаем при наведении
-        });
+        // Останавливаем при наведении
+        container.addEventListener('mouseenter', stopAutoplay);
+        container.addEventListener('mouseleave', startAutoplay);
 
-        container.addEventListener('mouseleave', () => {
-            startAutoplay();                   // ← запускаем когда убрали мышь
-        });
-
-        // Обновление при ресайзе
-        window.removeEventListener('resize', handleResize);
+        // Ресайз
         window.addEventListener('resize', handleResize);
 
         // Инициализация
         visibleCount = getVisibleCount();
         createDots();
         goToSlide(0);
-        
-        // ===== ЗАПУСКАЕМ АВТОПРОКРУТКУ СРАЗУ =====
         startAutoplay();
     });
 }
