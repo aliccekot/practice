@@ -27,14 +27,6 @@ function renderProblems() {
     const container = document.querySelector('#problems .row.g-4');
     if (!container) return;
 
-    const problemItems = problems || [
-        { icon: '📦', title: 'Ручной ввод данных', text: 'Менеджеры ежедневно переносят информацию между маркетплейсами, CRM и учетной системой.' },
-        { icon: '📊', title: 'Нет полной аналитики', text: 'Продажи, остатки, возвраты и прибыль находятся в разных сервисах.' },
-        { icon: '⚠️', title: 'Ошибки интеграций', text: 'Заказы теряются, остатки расходятся, сотрудники исправляют ошибки вручную.' },
-        { icon: '⚙️', title: 'Готовые решения не подходят', text: 'Типовые сервисы не учитывают особенности вашего бизнеса.' },
-        { icon: '💰', title: 'Потеря прибыли', text: 'Ошибки в остатках и ценообразовании приводят к финансовым потерям.' },
-        { icon: '🚀', title: 'Медленный рост', text: 'Без автоматизации сложно масштабировать бизнес и увеличивать оборот.' }
-    ];
 
     container.innerHTML = problemItems.map((p, index) => `
         <div class="col-lg-4" data-aos="fade-up" data-aos-delay="${index * 100}">
@@ -248,32 +240,51 @@ function renderReviews() {
 }
 
 // ============================================================
-// 6. КАЛЬКУЛЯТОР
+// 6. КАЛЬКУЛЯТОР (с отладкой)
 // ============================================================
 function initCalculator() {
-    console.log('🔄 initCalculator() вызвана!'); 
+    console.log('🚀 initCalculator() запущена');
+
     const checkboxes = document.querySelectorAll('.service');
     const productsInput = document.getElementById('products');
     const totalPrice = document.getElementById('totalPrice');
+    const timeEl = document.getElementById('projectTime');
 
-    if (!checkboxes.length || !totalPrice) return;
+    console.log('📌 Чекбоксов найдено:', checkboxes.length);
+    console.log('📌 totalPrice найден:', !!totalPrice);
+    console.log('📌 productsInput найден:', !!productsInput);
+
+    if (!checkboxes.length || !totalPrice) {
+        console.error('❌ Не хватает элементов для калькулятора!');
+        return;
+    }
 
     function updatePrice() {
+        console.log('🔄 updatePrice вызвана');
+
         let sum = 0;
         checkboxes.forEach(cb => {
             if (cb.checked) {
-                sum += parseInt(cb.value) || 0;
+                const val = parseInt(cb.value, 10);
+                console.log(`   ✅ ${cb.labels[0]?.textContent || 'услуга'} = ${val}`);
+                sum += val || 0;
             }
         });
 
-        const products = parseInt(productsInput?.value) || 0;
+        const products = parseInt(productsInput?.value, 10) || 0;
+        console.log('   📦 Товаров:', products);
+
         if (products > 1000) {
-            sum += Math.floor(products / 1000) * 5000;
+            const extra = Math.floor(products / 1000) * 5000;
+            sum += extra;
+            console.log(`   ➕ Добавлено за объём: ${extra}`);
         }
 
+        console.log('   💰 Итог (число):', sum);
         totalPrice.textContent = sum.toLocaleString() + ' ₽';
+        console.log('   📝 Отображено в totalPrice:', totalPrice.textContent);
 
-        const timeEl = document.getElementById('projectTime');
+        // Обновление срока
         if (timeEl) {
             const selected = document.querySelectorAll('.service:checked');
             if (selected.length === 0 && products === 0) {
@@ -287,12 +298,22 @@ function initCalculator() {
         }
     }
 
+    // Навешиваем события
     checkboxes.forEach(cb => cb.addEventListener('change', updatePrice));
     if (productsInput) {
         productsInput.addEventListener('input', updatePrice);
     }
+
+    // Первый расчёт
     updatePrice();
+    console.log('✅ Калькулятор готов');
 }
+
+// Запускаем после загрузки DOM
+document.addEventListener('DOMContentLoaded', function() {
+    initCalculator();
+    // если есть другие инициализации, добавьте их здесь
+});
 
 // ============================================================
 // 7. СЧЕТЧИКИ (АНИМАЦИЯ)
