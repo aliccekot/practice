@@ -251,6 +251,7 @@ function renderReviews() {
 // 6. КАЛЬКУЛЯТОР
 // ============================================================
 function initCalculator() {
+    console.log('🔄 initCalculator() вызвана!'); 
     const checkboxes = document.querySelectorAll('.service');
     const productsInput = document.getElementById('products');
     const totalPrice = document.getElementById('totalPrice');
