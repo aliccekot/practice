@@ -97,15 +97,15 @@ img {
     background: transparent !important;
     border: 2px solid #0147af !important;
     color: #0147af  !important;
-    border-radius: 27px !important;
-    padding: 8px 23px !important;
+    border-radius: 35px !important;
+    padding: 10px 30px !important;
     font-size: 15px !important;
     font-weight: 600;
     font-family: 'Corsa Grotesk', sans-serif !important;
     transition: all 0.3s ease;
     width: auto !important;
     display: inline-block !important;
-    margin-left: 100px !important;
+    margin-left: 70px !important;
 }
 
 /* ===== КНОПКА ПРИ НАВЕДЕНИИ ===== */
@@ -116,67 +116,111 @@ img {
 }
 
 /* ==========================
-        Hero
+            Hero
 ========================== */
 
 .hero {
-    padding-top: 150px;
-    padding-bottom: 120px;
-    background: #a3c8ff !important;
-;
+    background: #9cc3ff;
+background: radial-gradient(circle,rgba(156, 195, 255, 1) 35%, rgba(185, 206, 206, 1) 56%, rgba(245, 229, 107, 1) 100%);/* Градиентный фон */
+    min-height: 750px; /* Минимальная высота секции */
+    padding-top: 130px; /* Отступ сверху */
+    position: relative; /* Основа для абсолютного позиционирования */
+}
+
+.hero-container {
+    min-height: 750px; /* Высота контейнера */
+    position: relative; /* Основа для нижнего блока */
+}
+
+.hero-row {
+    min-height: 600px; /* Высота строки */
 }
 
 .hero h1 {
-    font-size: 58px;
-    font-weight: 700;
-    line-height: 1.15;
-    margin-bottom: 25px;
-    font-family: 'Corsa Grotesk', sans-serif !important;
+    font-size: 70px; /* Размер заголовка */
+    font-weight: 900; /* Жирное начертание */
+    line-height: 1.15; /* Межстрочный интервал */
+    font-family: 'Corsa Grotesk', sans-serif; /* Шрифт */
+    color: #11294d; /* Цвет текста */
 }
 
-.hero p {
-    font-size: 20px;
-    color: #666;
-    margin-bottom: 35px;
-    font-family: 'Corsa Grotesk', sans-serif !important;
+.hero-left {
+    padding-top: px; /* Опускает заголовок немного вниз */
 }
 
-.hero img {
-    animation: float 5s ease-in-out infinite;
+.hero-right {
+    padding-top: 260px; /* Опускает правую колонку ниже заголовка */
 }
 
-@keyframes float {
-    0% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-    100% { transform: translateY(0); }
+.hero-description {
+    max-width: 70%; /* Ограничивает ширину текста */
+    margin-left: auto; /* Прижимает блок вправо */
+    text-align: right; /* Выравнивает текст по правому краю */
+    font-size: 20px; /* Размер текста */
+    line-height: 1.8; /* Межстрочный интервал */
+    color: #11294d; /* Цвет текста */
 }
 
+/* ==========================
+        Нижняя панель
+========================== */
+
+.hero-bottom {
+    position: absolute; /* Фиксация внутри секции */
+    left: 0; /* Прижимает к левому краю */
+    right: 0; /* Прижимает к правому краю */
+    bottom: 40px; /* Расстояние от нижнего края */
+    display: flex; /* Включение Flexbox */
+    justify-content: space-between; /* Элементы по краям */
+    align-items: center; /* Выравнивание по одной линии */
+}
+
+.hero-badge {
+
+    font-size: 17px; /* Размер текста */
+}
+.hero-marketplaces {
+    list-style: none; /* Убирает стандартные маркеры */
+    padding: 0; /* Убирает внутренний отступ */
+    margin-top: 20px; /* Отступ сверху */
+}
+
+.hero-marketplaces li {
+    margin-bottom: 12px; /* Расстояние между пунктами */
+    font-size: 20px; /* Размер текста */
+    color: #11294d; /* Цвет текста */
+    font-weight: 600; /* Полужирный текст */
+}
+
+.hero-bottom .btn {
+    padding: 14px 32px; /* Внутренние отступы кнопок */
+    border-radius: 30px; /* Скругление кнопок */
+}
 /* ==========================
         Sections
 ========================== */
 
 .section {
-    padding: 110px 0;
+    padding: 110px 0; /* Вертикальные отступы */
 }
 
 .section-title {
-    text-align: center;
-    font-size: 42px;
-    font-weight: 700;
-    margin-bottom: 20px;
-    font-family: 'Corsa Grotesk', sans-serif !important;
+    text-align: center; /* Выравнивание по центру */
+    font-size: 42px; /* Размер заголовка */
+    font-weight: 700; /* Жирное начертание */
+    margin-bottom: 20px; /* Отступ снизу */
+    font-family: 'Corsa Grotesk', sans-serif !important; /* Шрифт */
 }
 
 .section-subtitle {
-    text-align: center;
-    color: #777;
-    max-width: 760px;
-    margin: auto;
-    margin-bottom: 60px;
-    font-size: 18px;
-    font-family: 'Corsa Grotesk', sans-serif !important;
+    text-align: center; /* Выравнивание по центру */
+    color: #777; /* Цвет текста */
+    max-width: 760px; /* Максимальная ширина */
+    margin: auto; /* Центрирование */
+    margin-bottom: 60px; /* Отступ снизу */
+    font-size: 18px; /* Размер текста */
+    font-family: 'Corsa Grotesk', sans-serif !important; /* Шрифт */
 }
-
 /* ==========================
       Cards
 ========================== */
@@ -424,9 +468,9 @@ footer h5 {                                                       /* загол�
     font-family: 'Corsa Grotesk', sans-serif !important;          /* шрифт Corsa Grotesk */
 }
 
-footer h4 {                                                       /* заголовок бренда (самый большой) */
-    font-size: 80px !important;                                   /* размер шрифта 80px */
-    font-weight: 900 !important;                                  /* жирность 900 (очень жирный) */
+footer h5 {
+    font-size: 60px !important;          /* ← размер шрифта */
+    font-weight: 700 !important;         /* ← жирность */
 }
 
 footer p {                                                        /* обычный текст в футере */
@@ -455,6 +499,10 @@ footer p {                                                        /* обычн�
 footer hr {                                                       /* разделительная линия в футере */
     margin: 40px 0 25px;                                          /* отступы: сверху 40px, по бокам 0, снизу 25px */
     border-color: #444;                                           /* цвет линии (тёмно-серый) */
+}
+footer .col-lg-4:nth-child(2),
+footer .col-lg-4:nth-child(3) {
+    padding-left: 200px !important;
 }
 /* ==========================
       Chat Widget

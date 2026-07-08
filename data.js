@@ -1,3 +1,22 @@
+import {
+    what,
+    bio,
+    skills,
+    projects,
+    education,
+    experience,
+    footer,
+    problems,
+    expertise,
+    reviews as reviewsData,
+    logos
+} from "./data.js";
+
+import { URLs } from './user-data/urls.js';
+
+const { webProjects, softwareProjects, androidProjects, freelanceProjects } = projects;
+const { medium, gitConnected } = URLs;
+
 export const what = [
   "✔ У вас нет своего IT специалиста/отдела?<br>\
   ✔ Вы не успеваете в срок или вам не хватает кадрового ресурса чтобы решить IT задачу?<br>\
