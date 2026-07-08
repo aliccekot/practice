@@ -37,47 +37,55 @@ function renderProblems() {
 }
 
 // ============================================================
-// 2. РЕНДЕР ЭКСПЕРТИЗЫ (SKILLS)
+// 2. РЕНДЕР ЭКСПЕРТИЗЫ (SKILLS) - ИСПРАВЛЕНАЯ ВЕРСИЯ
 // ============================================================
 function renderSkills() {
     const container = document.querySelector('#skills .row.g-4');
     if (!container) return;
 
-    const skillItems = expertise || skills.map(s => ({
-        name: s.title || s.skillName,
-        desc: s.skillName || s.title,
-        icon: getSkillIcon(s.title || '')
-    }));
+    // Массив с данными
+    const skillConfigs = [
+        { number: '01', title: 'Разработка', desc: 'Серверная разработка, настройка Linux, Docker, Kubernetes, Git, облачной инфраструктуры и резервного копирования.' },
+        { number: '02', title: 'Данные', desc: 'Проектирование PostgreSQL, MySQL, ClickHouse, оптимизация производительности и работа с большими данными.' },
+        { number: '03', title: 'Архитектура', desc: 'Проектируем масштабируемые информационные системы, которые растут вместе с бизнесом.' },
+        { number: '04', title: 'Дашборды', desc: 'Создаем аналитику продаж, прибыли, остатков и эффективности рекламы в режиме реального времени.' },
+        { number: '05', title: 'Интеграция', desc: 'Интеграция с внешними сервисами, API, маркетплейсами и платежными системами.' },
+        { number: '06', title: 'Безопасность', desc: 'Аудит безопасности, защита данных, настройка firewall, SSL-сертификаты и мониторинг угроз.' }
+    ];
 
-    const icons = ['🔗', '📊', '💻', '☁️', '🗄️', '📈'];
+    // Если есть данные из expertise или skills, используем их
+    let items = [];
+    
+    if (expertise && expertise.length > 0) {
+        items = expertise.map((item, index) => ({
+            number: String(index + 1).padStart(2, '0'),
+            title: item.title || item.name || 'Навык',
+            desc: item.description || item.desc || item.text || ''
+        }));
+    } else if (skills && skills.length > 0) {
+        items = skills.map((item, index) => ({
+            number: String(index + 1).padStart(2, '0'),
+            title: item.title || item.skillName || item.name || 'Навык',
+            desc: item.description || item.desc || item.text || ''
+        }));
+    } else {
+        items = skillConfigs;
+    }
 
-    container.innerHTML = skillItems.map((s, index) => `
-        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="${index * 100}">
+    // Генерируем HTML - каждая карточка занимает всю ширину (col-12)
+    container.innerHTML = items.map((item, index) => `
+        <div class="col-12" data-aos="fade-up" data-aos-delay="${index * 100}">
             <div class="skill-card">
-                <div class="icon">${s.icon || icons[index] || '⚡'}</div>
-                <h4>${s.name}</h4>
-                <p>${s.desc}</p>
+                <div class="skill-top">
+                    <span class="skill-number">${item.number}</span>
+                    <span class="skill-line"></span>
+                </div>
+                <h4 class="skill-title">${item.title}</h4>
+                <p class="skill-description">${item.desc}</p>
             </div>
         </div>
     `).join('');
 }
-
-function getSkillIcon(title) {
-    const map = {
-        'API': '🔗',
-        'Дашборд': '📊',
-        'Разработка': '💻',
-        'Сервер': '☁️',
-        'База': '🗄️',
-        'Архитектура': '📈',
-        'Интеграция': '🔗'
-    };
-    for (const [key, value] of Object.entries(map)) {
-        if (title.includes(key)) return value;
-    }
-    return '⚡';
-}
-
 // ============================================================
 // 3. РЕНДЕР КЛИЕНТОВ (3 ОТДЕЛЬНЫЕ КАРУСЕЛИ)
 // ============================================================
@@ -115,7 +123,7 @@ function initCarousels() {
     carousels.forEach((container) => {
         const track = container.querySelector('.carousel-track');
         const dotsContainer = container.querySelector('.carousel-dots');
-        if (!track || !dotsContainer) return; // если нет точек – пропускаем
+        if (!track || !dotsContainer) return;
 
         const images = track.querySelectorAll('img');
         if (images.length === 0) return;
@@ -188,20 +196,17 @@ function initCarousels() {
             }
         }
 
-        // Останавливаем при наведении
         container.addEventListener('mouseenter', stopAutoplay);
         container.addEventListener('mouseleave', startAutoplay);
-
-        // Ресайз
         window.addEventListener('resize', handleResize);
 
-        // Инициализация
         visibleCount = getVisibleCount();
         createDots();
         goToSlide(0);
         startAutoplay();
     });
 }
+
 // ============================================================
 // 5. РЕНДЕР ОТЗЫВОВ
 // ============================================================
@@ -268,7 +273,6 @@ function initCalculator() {
         totalPrice.textContent = sum.toLocaleString() + ' ₽';
         console.log('   📝 Отображено в totalPrice:', totalPrice.textContent);
 
-        // Обновление срока
         if (timeEl) {
             const selected = document.querySelectorAll('.service:checked');
             if (selected.length === 0 && products === 0) {
@@ -282,22 +286,14 @@ function initCalculator() {
         }
     }
 
-    // Навешиваем события
     checkboxes.forEach(cb => cb.addEventListener('change', updatePrice));
     if (productsInput) {
         productsInput.addEventListener('input', updatePrice);
     }
 
-    // Первый расчёт
     updatePrice();
     console.log('✅ Калькулятор готов');
 }
-
-// Запускаем после загрузки DOM
-document.addEventListener('DOMContentLoaded', function() {
-    initCalculator();
-    // если есть другие инициализации, добавьте их здесь
-});
 
 // ============================================================
 // 7. СЧЕТЧИКИ (АНИМАЦИЯ)
@@ -465,7 +461,6 @@ function initMobileMenu() {
 // ЗАПУСК ВСЕХ ФУНКЦИЙ
 // ============================================================
 function initApp() {
-    // Инициализация AOS (если подключена)
     if (typeof AOS !== 'undefined') {
         AOS.init({
             duration: 800,
@@ -475,8 +470,8 @@ function initApp() {
     }
 
     renderProblems();
-    renderSkills();
-    renderClientsCarousel();        // ← 3 отдельные карусели
+    renderSkills();                    // ← Исправленная функция с числами и подписями
+    renderClientsCarousel();
     renderReviews();
     initCalculator();
     initCounters();
@@ -489,5 +484,4 @@ function initApp() {
     console.log('✅ Сайт успешно загружен!');
 }
 
-// Запуск при загрузке страницы
 document.addEventListener('DOMContentLoaded', initApp);
