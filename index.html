@@ -16,6 +16,60 @@
 
     <link rel="stylesheet" href="css/style.css">
 
+    <!-- Стили для карусели (добавлены, чтобы она точно работала) -->
+    <style>
+        .carousel-wrapper {
+            margin-bottom: 2rem;
+        }
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            gap: 20px;
+            will-change: transform;
+        }
+        .carousel-track img {
+            flex: 0 0 auto;
+            width: calc(100% / 4 - 20px);
+            max-height: 80px;
+            object-fit: contain;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .carousel-dots .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .carousel-dots .dot.active {
+            background: #f0b400; /* ваш золотой цвет */
+        }
+        @media (max-width: 992px) {
+            .carousel-track img {
+                width: calc(100% / 3 - 20px);
+            }
+        }
+        @media (max-width: 576px) {
+            .carousel-track img {
+                width: calc(100% / 2 - 20px);
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -276,6 +330,8 @@
                     <img src="images/medma.jpg" alt="Medma">
                     <img src="images/perfomax.png" alt="Perfomax">
                 </div>
+                <!-- ТОЧКИ ДЛЯ КАРУСЕЛИ 1 -->
+                <div class="carousel-dots"></div>
             </div>
         </div>
 
@@ -296,6 +352,8 @@
                     <img src="images/samokat.png" alt="Samokat">
                     <img src="images/dv.png" alt="DV">
                 </div>
+                <!-- ТОЧКИ ДЛЯ КАРУСЕЛИ 2 -->
+                <div class="carousel-dots"></div>
             </div>
         </div>
 
@@ -332,6 +390,8 @@
                     <img src="images/idgroup.png" alt="ID Group">
                     <img src="images/horsspb.png" alt="Hors SPB">
                 </div>
+                <!-- ТОЧКИ ДЛЯ КАРУСЕЛИ 3 -->
+                <div class="carousel-dots"></div>
             </div>
         </div>
 
