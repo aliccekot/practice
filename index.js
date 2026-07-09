@@ -24,6 +24,8 @@ const { medium, gitConnected } = URLs;
 // ============================================================
 // 1. РЕНДЕР ПРОБЛЕМ
 // ============================================================
+
+const icon = [ '❔'];
 function renderProblems() {
     const container = document.querySelector('#problems .row');
     if (!container) return;
@@ -115,7 +117,7 @@ function renderClientsStatic() {
 }
 
 // ============================================================
-// 4. КАРУСЕЛИ (исправленная)
+// 4. КАРУСЕЛИ 
 // ============================================================
 function initCarousels() {
     const carousels = document.querySelectorAll('.carousel-container');
