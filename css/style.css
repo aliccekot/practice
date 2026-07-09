@@ -34,7 +34,6 @@ img {
 ========================== */
 
 /* ===== САМА ШАПКА (основной контейнер) ===== */
-/* ===== САМА ШАПКА (основной контейнер) ===== */
 .navbar {
     position: fixed !important;
     top: 0 !important;
@@ -44,8 +43,8 @@ img {
     z-index: 9999 !important;
     padding: 15px 0;
     transition: .3s;
-    background: rgba(255, 255, 255, 0.2) !important;  /* ← изменил с 0.6 на 0.2 */
-    backdrop-filter: blur(12px);  /* ← добавил размытие для читаемости */
+    background: rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     overflow: hidden;
 }
@@ -121,44 +120,44 @@ img {
 
 .hero {
     background: #9cc3ff;
-background: radial-gradient(circle,rgba(156, 195, 255, 1) 35%, rgba(185, 206, 206, 1) 56%, rgba(245, 229, 107, 1) 100%);/* Градиентный фон */
-    min-height: 750px; /* Минимальная высота секции */
-    padding-top: 130px; /* Отступ сверху */
-    position: relative; /* Основа для абсолютного позиционирования */
+    background: radial-gradient(circle,rgba(156, 195, 255, 1) 35%, rgba(185, 206, 206, 1) 56%, rgba(245, 229, 107, 1) 100%);
+    min-height: 750px;
+    padding-top: 130px;
+    position: relative;
 }
 
 .hero-container {
-    min-height: 730px; /* Высота контейнера */
-    position: relative; /* Основа для нижнего блока */
+    min-height: 730px;
+    position: relative;
 }
 
 .hero-row {
-    min-height: 600px; /* Высота строки */
+    min-height: 600px;
 }
 
 .hero h1 {
-    font-size: 70px; /* Размер заголовка */
-    font-weight: 900; /* Жирное начертание */
-    line-height: 1.15; /* Межстрочный интервал */
-    font-family: 'Corsa Grotesk', sans-serif; /* Шрифт */
-    color: #11294d; /* Цвет текста */
+    font-size: 70px;
+    font-weight: 900;
+    line-height: 1.15;
+    font-family: 'Corsa Grotesk', sans-serif;
+    color: #11294d;
 }
 
 .hero-left {
-    padding-top: px; /* Опускает заголовок немного вниз */
+    padding-top: px;
 }
 
 .hero-right {
-    padding-top: 260px; /* Опускает правую колонку ниже заголовка */
+    padding-top: 260px;
 }
 
 .hero-description {
-    max-width: 70%; /* Ограничивает ширину текста */
-    margin-left: auto; /* Прижимает блок вправо */
-    text-align: right; /* Выравнивает текст по правому краю */
-    font-size: 20px; /* Размер текста */
-    line-height: 1.8; /* Межстрочный интервал */
-    color: #11294d; /* Цвет текста */
+    max-width: 70%;
+    margin-left: auto;
+    text-align: right;
+    font-size: 20px;
+    line-height: 1.8;
+    color: #11294d;
 }
 
 /* ==========================
@@ -166,72 +165,75 @@ background: radial-gradient(circle,rgba(156, 195, 255, 1) 35%, rgba(185, 206, 20
 ========================== */
 
 .hero-bottom {
-    position: absolute; /* Фиксация внутри секции */
-    left: 0; /* Прижимает к левому краю */
-    right: 0; /* Прижимает к правому краю */
-    bottom: 40px; /* Расстояние от нижнего края */
-    display: flex; /* Включение Flexbox */
-    justify-content: space-between; /* Элементы по краям */
-    align-items: center; /* Выравнивание по одной линии */
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .hero-badge {
-
-    font-size: 17px; /* Размер текста */
+    font-size: 17px;
 }
+
 .hero-marketplaces {
-    list-style: none; /* Убирает стандартные маркеры */
-    padding: 0; /* Убирает внутренний отступ */
-    margin-top: 20px; /* Отступ сверху */
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
 }
 
 .hero-marketplaces li {
-    margin-bottom: 12px; /* Расстояние между пунктами */
-    font-size: 20px; /* Размер текста */
-    color: #11294d; /* Цвет текста */
-    font-weight: 600; /* Полужирный текст */
+    margin-bottom: 12px;
+    font-size: 20px;
+    color: #11294d;
+    font-weight: 600;
 }
 
 .hero-bottom .btn {
-    padding: 14px 32px; /* Внутренние отступы кнопок */
-    border-radius: 30px; /* Скругление кнопок */
+    padding: 14px 32px;
+    border-radius: 30px;
 }
+
 /* ==========================
         Sections
 ========================== */
 
 .section {
-    padding: 110px 0; /* Вертикальные отступы */
+    padding: 80px 0 60px; /* Уменьшил верхний, увеличил нижний */
 }
 
 .section-title {
-    text-align: center; /* Выравнивание по центру */
-    font-size: 42px; /* Размер заголовка */
-    font-weight: 700; /* Жирное начертание */
-    margin-bottom: 20px; /* Отступ снизу */
-    font-family: 'Corsa Grotesk', sans-serif !important; /* Шрифт */
+    text-align: center;
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 30px; /* Увеличил отступ снизу */
+    font-family: 'Corsa Grotesk', sans-serif !important;
+    padding-top: 20px; /* Добавил отступ сверху */
 }
 
 .section-subtitle {
-    text-align: center; /* Выравнивание по центру */
-    color: #777; /* Цвет текста */
-    max-width: 760px; /* Максимальная ширина */
-    margin: auto; /* Центрирование */
-    margin-bottom: 60px; /* Отступ снизу */
-    font-size: 18px; /* Размер текста */
-    font-family: 'Corsa Grotesk', sans-serif !important; /* Шрифт */
+    text-align: center;
+    color: #777;
+    max-width: 760px;
+    margin: 0 auto 50px; /* Увеличил отступ снизу */
+    font-size: 18px;
+    font-family: 'Corsa Grotesk', sans-serif !important;
 }
+
 /* ==========================
-      Cards
+      Cards (проблемы)
 ========================== */
 
 .card-custom {
-    background: white;
+    background: #f7f8fc;
     border-radius: 18px;
     padding: 35px;
     transition: .35s;
     height: 100%;
-    box-shadow: 0 8px 30px rgba(0,0,0,.06);
+    border: 2px solid #1a3a6b;
+    margin-top: 10px;
 }
 
 .card-custom:hover {
@@ -260,6 +262,7 @@ background: radial-gradient(circle,rgba(156, 195, 255, 1) 35%, rgba(185, 206, 20
     padding: 45px 25px;
     box-shadow: 0 8px 30px rgba(0,0,0,.05);
     transition: .3s;
+    margin-top: 10px;
 }
 
 .stat-card:hover {
@@ -280,36 +283,168 @@ background: radial-gradient(circle,rgba(156, 195, 255, 1) 35%, rgba(185, 206, 20
 }
 
 /* ==========================
-      Skills
+   ПРЕИМУЩЕСТВА (кружочки с иконками)
 ========================== */
 
-.skill-card {
-    background: white;
-    border-radius: 18px;
-    padding: 35px;
+.advantages-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px 50px;
+    margin-top: 30px; /* Увеличил отступ сверху */
+}
+
+.advantage-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
-    height: 100%;
-    transition: .3s;
-    box-shadow: 0 8px 30px rgba(0,0,0,.05);
+    max-width: 160px;
 }
 
-.skill-card:hover {
-    transform: translateY(-10px);
+/* КРУЖОК С ИКОНКОЙ */
+.advantage-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 40%;
+    background: #f7f8fc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    margin-bottom: 12px;
+    border: 1.5px solid #002662;
 }
 
-.skill-card .icon {
-    font-size: 52px;
-    margin-bottom: 25px;
+.advantage-icon:hover {
+    background: #1a3a6b;
+    border-color: #1a3a6b;
+    transform: scale(1.05);
 }
 
-.skill-card h4 {
-    margin-bottom: 20px;
+.advantage-icon img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    transition: filter 0.3s ease;
+}
+
+.advantage-icon:hover img {
+    filter: brightness(0) invert(1);
+}
+
+
+
+/* ТЕКСТ ПОД КРУЖКОМ */
+.advantage-text {
+    font-size: 20px;
+    font-weight: 500;
+    color: #333;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* ==========================
+   Стили для секции SKILLS
+========================== */
+
+/* КАРТОЧКА */
+.skill-card {
+    background: #f7f8fc;
+    border-radius: 18px;
+    padding: 20px 10px !important;
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* ВЕРХНЯЯ ЧАСТЬ: ЧИСЛО + ЛИНИЯ */
+.skill-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+/* БОЛЬШОЕ ЧИСЛО */
+.skill-number {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a3a6b;
+    line-height: 1;
+    font-family: 'Corsa Grotesk', sans-serif;
+}
+
+/* ЛИНИЯ СО СТРЕЛКОЙ */
+.skill-line {
+    flex: 1;
+    height: 1px;
+    background: #1a3a6b;
+    opacity: 0.3;
+    position: relative;
+}
+
+/* СТРЕЛКА */
+.skill-line::after {
+    content: '';
+    position: absolute;
+    right: -2px;
+    top: -4px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid #1a3a6b;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    opacity: 0.3;
+}
+
+/* ==========================
+   ЗАГОЛОВОК + ОПИСАНИЕ В ОДНОЙ СТРОКЕ
+========================== */
+
+.skill-content {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 300px !important;
+    padding-left: 0 !important;
+}
+
+.skill-title {
     font-family: 'Corsa Grotesk', sans-serif !important;
+    font-size: 28px !important;
+    font-weight: 600 !important;
+    color: #1a2a4a !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    width: 180px !important;
+    text-align: left !important;
 }
 
-.skill-card p {
-    color: #666;
+.skill-description {
+    color: #555 !important;
     font-family: 'Corsa Grotesk', sans-serif !important;
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+    max-width: 450px !important;
+    width: 100% !important;
+}
+
+/* АДАПТИВ ДЛЯ SKILLS */
+@media (max-width: 768px) {
+    .skill-content {
+        flex-direction: column !important;
+        gap: 5px !important;
+    }
+    
+    .skill-title {
+        width: auto !important;
+        font-size: 19px !important;
+    }
+    
+    .skill-description {
+        max-width: 100% !important;
+        font-size: 14px !important;
+    }
 }
 
 /* ==========================
@@ -321,6 +456,7 @@ background: radial-gradient(circle,rgba(156, 195, 255, 1) 35%, rgba(185, 206, 20
     padding: 50px;
     border-radius: 24px;
     box-shadow: 0 10px 35px rgba(0,0,0,.06);
+    margin-top: 10px;
 }
 
 .form-check {
@@ -362,7 +498,7 @@ background: radial-gradient(circle,rgba(156, 195, 255, 1) 35%, rgba(185, 206, 20
 
 .result-box h2 {
     font-size: 46px;
-    color: #caa34c;
+    color: #cad43e;
     margin: 15px 0;
     font-family: 'Corsa Grotesk', sans-serif !important;
 }
@@ -378,6 +514,7 @@ background: radial-gradient(circle,rgba(156, 195, 255, 1) 35%, rgba(185, 206, 20
     box-shadow: 0 8px 30px rgba(0,0,0,.05);
     transition: .3s;
     height: 100%;
+    margin-top: 10px;
 }
 
 .review-card:hover {
@@ -404,7 +541,7 @@ background: radial-gradient(circle,rgba(156, 195, 255, 1) 35%, rgba(185, 206, 20
 }
 
 .stars {
-    color: #f2b600;
+    color: #fff020;
     font-size: 22px;
 }
 
@@ -418,6 +555,7 @@ background: radial-gradient(circle,rgba(156, 195, 255, 1) 35%, rgba(185, 206, 20
     border-radius: 22px;
     box-shadow: 0 8px 30px rgba(0,0,0,.05);
     height: 100%;
+    margin-top: 10px;
 }
 
 .contact-card h4 {
@@ -438,6 +576,7 @@ background: radial-gradient(circle,rgba(156, 195, 255, 1) 35%, rgba(185, 206, 20
     padding: 45px;
     border-radius: 22px;
     box-shadow: 0 8px 30px rgba(0,0,0,.05);
+    margin-top: 10px;
 }
 
 .contact-form h4 {
@@ -453,57 +592,76 @@ background: radial-gradient(circle,rgba(156, 195, 255, 1) 35%, rgba(185, 206, 20
 }
 
 /* ==========================
+   Кнопки в контактах
+========================== */
+
+/* Убираем лишние отступы у кнопок в контактах */
+.contact-card .btn-warning {
+    margin-left: 0 !important;
+    width: 100% !important;
+    display: block !important;
+    text-align: center;
+}
+
+/* Отступ между кнопками */
+.contact-card .btn-warning.mb-3 {
+    margin-bottom: 15px !important;
+}
+
+/* ==========================
       Footer (подвал сайта)
 ========================== */
 
-footer {                                                          /* сам подвал */
-    background: #1d1d1d;                                          /* тёмно-серый фон */
-    color: white;                                                 /* белый цвет текста */
-    padding: 80px 0 30px;                                         /* отступы: сверху 80px, по бокам 0, снизу 30px */
+footer {
+    background: #1d1d1d;
+    color: white;
+    padding: 80px 0 30px;
 }
 
-footer h4,                                                        /* заголовки 4-го уровня в футере */
-footer h5 {                                                       /* заголовки 5-го уровня в футере */
-    margin-bottom: 20px;                                          /* отступ снизу 20px */
-    font-family: 'Corsa Grotesk', sans-serif !important;          /* шрифт Corsa Grotesk */
+footer h4,
+footer h5 {
+    margin-bottom: 20px;
+    font-family: 'Corsa Grotesk', sans-serif !important;
 }
 
 footer h5 {
-    font-size: 60px !important;          /* ← размер шрифта */
-    font-weight: 700 !important;         /* ← жирность */
+    font-size: 60px !important;
+    font-weight: 700 !important;
 }
 
-footer p {                                                        /* обычный текст в футере */
-    font-family: 'Corsa Grotesk', sans-serif !important;          /* шрифт Corsa Grotesk */
+footer p {
+    font-family: 'Corsa Grotesk', sans-serif !important;
 }
 
-.footer-links {                                                   /* список ссылок в футере */
-    list-style: none;                                             /* убираем маркеры (точки) у списка */
-    padding: 0;                                                   /* убираем внутренние отступы */
+.footer-links {
+    list-style: none;
+    padding: 0;
 }
 
-.footer-links li {                                                /* каждый пункт списка */
-    margin-bottom: 12px;                                          /* отступ снизу между пунктами 12px */
+.footer-links li {
+    margin-bottom: 12px;
 }
 
-.footer-links a {                                                 /* ссылки внутри списка */
-    color: #ddd;                                                  /* светло-серый цвет ссылок */
-    transition: .3s;                                              /* плавное изменение свойств за 0.3 секунды */
-    font-family: 'Corsa Grotesk', sans-serif !important;          /* шрифт Corsa Grotesk */
+.footer-links a {
+    color: #ddd;
+    transition: .3s;
+    font-family: 'Corsa Grotesk', sans-serif !important;
 }
 
-.footer-links a:hover {                                           /* ссылки при наведении курсора */
-    color: #d6ae58;                                               /* золотистый цвет при наведении */
+.footer-links a:hover {
+    color: #ecf243;
 }
 
-footer hr {                                                       /* разделительная линия в футере */
-    margin: 40px 0 25px;                                          /* отступы: сверху 40px, по бокам 0, снизу 25px */
-    border-color: #444;                                           /* цвет линии (тёмно-серый) */
+footer hr {
+    margin: 40px 0 25px;
+    border-color: #444;
 }
+
 footer .col-lg-4:nth-child(2),
 footer .col-lg-4:nth-child(3) {
     padding-left: 200px !important;
 }
+
 /* ==========================
       Chat Widget
 ========================== */
@@ -520,7 +678,7 @@ footer .col-lg-4:nth-child(3) {
     height: 70px;
     border: none;
     border-radius: 50%;
-    background: #d6ae58;
+    background: #ffff37;
     color: white;
     font-size: 30px;
     cursor: pointer;
@@ -617,13 +775,21 @@ footer .col-lg-4:nth-child(3) {
         width: 100%;
     }
     .section {
-        padding: 80px 0;
+        padding: 70px 0 50px;
     }
     .calculator {
         padding: 30px;
     }
     .contact-card {
         margin-bottom: 40px;
+    }
+    
+    /* Адаптив преимуществ */
+    .advantages-grid {
+        gap: 25px 35px;
+    }
+    .advantage-item {
+        max-width: 140px;
     }
 }
 
@@ -636,9 +802,15 @@ footer .col-lg-4:nth-child(3) {
     }
     .section-title {
         font-size: 30px;
+        padding-top: 10px;
+        margin-bottom: 20px;
     }
     .section-subtitle {
         font-size: 16px;
+        margin-bottom: 30px;
+    }
+    .section {
+        padding: 60px 0 40px;
     }
     .card-custom {
         padding: 25px;
@@ -670,6 +842,26 @@ footer .col-lg-4:nth-child(3) {
     #chatWindow {
         width: 290px;
     }
+    
+    /* Адаптив преимуществ */
+    .advantages-grid {
+        gap: 20px 30px;
+    }
+    .advantage-item {
+        max-width: 130px;
+    }
+    .advantage-icon {
+        width: 60px;
+        height: 60px;
+    }
+    .advantage-icon img,
+    .advantage-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+    .advantage-text {
+        font-size: 13px;
+    }
 }
 
 @media (max-width: 576px) {
@@ -690,7 +882,16 @@ footer .col-lg-4:nth-child(3) {
         font-size: 20px;
     }
     .section {
-        padding: 70px 0;
+        padding: 50px 0 30px;
+    }
+    .section-title {
+        font-size: 26px;
+        padding-top: 5px;
+        margin-bottom: 15px;
+    }
+    .section-subtitle {
+        font-size: 14px;
+        margin-bottom: 25px;
     }
     .stat-card h2 {
         font-size: 36px;
@@ -700,6 +901,26 @@ footer .col-lg-4:nth-child(3) {
     }
     footer .col-lg-4 {
         margin-bottom: 35px;
+    }
+    
+    /* Адаптив преимуществ */
+    .advantages-grid {
+        gap: 15px 20px;
+    }
+    .advantage-item {
+        max-width: 100px;
+    }
+    .advantage-icon {
+        width: 50px;
+        height: 50px;
+    }
+    .advantage-icon img,
+    .advantage-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+    .advantage-text {
+        font-size: 12px;
     }
 }
 
@@ -822,6 +1043,23 @@ footer .col-lg-4:nth-child(3) {
     .carousel-title {
         font-size: 20px;
     }
+}
+/* ==========================
+      Reviews (исправлено)
+========================== */
+
+#reviews.section {
+    padding-top: 60px !important; /* Уменьшил верхний отступ */
+    padding-bottom: 60px !important;
+}
+
+#reviews .section-title {
+    padding-top: 0 !important; /* Убрал лишний отступ сверху у заголовка */
+    margin-bottom: 25px !important;
+}
+
+#reviews .section-subtitle {
+    margin-bottom: 40px !important;
 }
 
 @media (max-width: 576px) {

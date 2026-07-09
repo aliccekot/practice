@@ -57,7 +57,7 @@
             transition: background 0.3s;
         }
         .carousel-dots .dot.active {
-            background: #f0b400; /* ваш золотой цвет */
+            background: #f0b400;
         }
         @media (max-width: 992px) {
             .carousel-track img {
@@ -195,18 +195,51 @@
             </div>
         </div>
         <div class="row mt-5">
-            <div class="col-lg-6">
-                <h3>Почему клиенты остаются с нами</h3>
-                <ul class="list-group list-group-flush">
-                    <li class="list-group-item">✔ Бесплатная аналитика задачи</li>
-                    <li class="list-group-item">✔ Работаем с API всех крупных маркетплейсов</li>
-                    <li class="list-group-item">✔ Индивидуальное проектирование решений</li>
-                    <li class="list-group-item">✔ Прозрачные сроки и стоимость</li>
-                    <li class="list-group-item">✔ Долгосрочная техническая поддержка</li>
-                </ul>
-            </div>
-            <div class="col-lg-6 text-center">
-                <img src="images/about.png" class="img-fluid">
+            <div class="col-12">
+                <h3 class="text-center mb-4">Почему клиенты остаются с нами</h3>
+                <div class="advantages-grid">
+                    
+                    <!-- Преимущество 1 -->
+                    <div class="advantage-item">
+                        <div class="advantage-icon">
+                            <img src="images/cryptocurrency_4123422.png" alt="Аналитика">
+                        </div>
+                        <p class="advantage-text">Бесплатная аналитика задачи</p>
+                    </div>
+
+                    <!-- Преимущество 2 -->
+                    <div class="advantage-item">
+                        <div class="advantage-icon">
+                            <img src="images/data-storage_4354682.png" alt="API">
+                        </div>
+                        <p class="advantage-text">Работаем с API всех крупных маркетплейсов</p>
+                    </div>
+
+                    <!-- Преимущество 3 -->
+                    <div class="advantage-item">
+                        <div class="advantage-icon">
+                            <img src="images/wafer_2971624.png" alt="Проектирование">
+                        </div>
+                        <p class="advantage-text">Индивидуальное проектирование решений</p>
+                    </div>
+
+                    <!-- Преимущество 4 -->
+                    <div class="advantage-item">
+                        <div class="advantage-icon">
+                            <img src="images/cryptocurrency_4123422.png" alt="Сроки">
+                        </div>
+                        <p class="advantage-text">Прозрачные сроки и стоимость</p>
+                    </div>
+
+                    <!-- Преимущество 5 -->
+                    <div class="advantage-item">
+                        <div class="advantage-icon">
+                            <img src="images/data-storage_4354682.png" alt="Поддержка">
+                        </div>
+                        <p class="advantage-text">Долгосрочная техническая поддержка</p>
+                    </div>
+
+                </div>
             </div>
         </div>
     </div>
@@ -219,49 +252,93 @@
             Мы создаём цифровые решения, которые помогают селлерам быстрее работать,
             меньше ошибаться и больше зарабатывать.
         </p>
-        <div class="row g-4">
-            <div class="col-lg-4">
+        
+        <div class="row g-2">
+            
+            <!-- КАРТОЧКА 1 -->
+            <div class="col-12">
                 <div class="skill-card">
-                    <div class="icon">🔗</div>
-                    <h4>API-интеграции</h4>
-                    <p>Интегрируем Ozon, Wildberries, Яндекс Маркет, Мегамаркет, 1С, Bitrix24, МойСклад и другие системы.</p>
+                    <div class="skill-top">
+                        <span class="skill-number">01</span>
+                        <span class="skill-line"></span>
+                    </div>
+                    <div class="skill-content">
+                        <h4 class="skill-title">Разработка</h4>
+                        <p class="skill-description">Серверная разработка, настройка Linux, Docker, Kubernetes, Git, облачной инфраструктуры и резервного копирования</p>
+                    </div>
                 </div>
             </div>
-            <div class="col-lg-4">
+
+            <!-- КАРТОЧКА 2 -->
+            <div class="col-12">
                 <div class="skill-card">
-                    <div class="icon">📊</div>
-                    <h4>Дашборды</h4>
-                    <p>Создаем аналитику продаж, прибыли, остатков и эффективности рекламы в режиме реального времени.</p>
+                    <div class="skill-top">
+                        <span class="skill-number">02</span>
+                        <span class="skill-line"></span>
+                    </div>
+                    <div class="skill-content">
+                        <h4 class="skill-title">Данные</h4>
+                        <p class="skill-description">Проектирование PostgreSQL, MySQL, ClickHouse, оптимизация производительности и работа с большими данными</p>
+                    </div>
                 </div>
             </div>
-            <div class="col-lg-4">
+
+            <!-- КАРТОЧКА 3 -->
+            <div class="col-12">
                 <div class="skill-card">
-                    <div class="icon">💻</div>
-                    <h4>Разработка ПО</h4>
-                    <p>Индивидуальные веб-сервисы, CRM, внутренние системы, боты и автоматизация процессов.</p>
+                    <div class="skill-top">
+                        <span class="skill-number">03</span>
+                        <span class="skill-line"></span>
+                    </div>
+                    <div class="skill-content">
+                        <h4 class="skill-title">Архитектура</h4>
+                        <p class="skill-description">Проектируем масштабируемые информационные системы, которые растут вместе с бизнесом</p>
+                    </div>
                 </div>
             </div>
-            <div class="col-lg-4">
+
+            <!-- КАРТОЧКА 4 -->
+            <div class="col-12">
                 <div class="skill-card">
-                    <div class="icon">☁️</div>
-                    <h4>Серверная инфраструктура</h4>
-                    <p>Настройка Linux, Docker, Kubernetes, Git, облачной инфраструктуры и резервного копирования.</p>
+                    <div class="skill-top">
+                        <span class="skill-number">04</span>
+                        <span class="skill-line"></span>
+                    </div>
+                    <div class="skill-content">
+                        <h4 class="skill-title">Дашборды</h4>
+                        <p class="skill-description">Создаем аналитику продаж, прибыли, остатков и эффективности рекламы в режиме реального времени</p>
+                    </div>
                 </div>
             </div>
-            <div class="col-lg-4">
+
+            <!-- КАРТОЧКА 5 -->
+            <div class="col-12">
                 <div class="skill-card">
-                    <div class="icon">🗄️</div>
-                    <h4>Базы данных</h4>
-                    <p>Проектирование PostgreSQL, MySQL, ClickHouse, оптимизация производительности.</p>
+                    <div class="skill-top">
+                        <span class="skill-number">05</span>
+                        <span class="skill-line"></span>
+                    </div>
+                    <div class="skill-content">
+                        <h4 class="skill-title">Интеграция</h4>
+                        <p class="skill-description">Интеграция с внешними сервисами, API, маркетплейсами и платежными системами</p>
+                    </div>
                 </div>
             </div>
-            <div class="col-lg-4">
+
+            <!-- КАРТОЧКА 6 -->
+            <div class="col-12">
                 <div class="skill-card">
-                    <div class="icon">📈</div>
-                    <h4>Архитектура решений</h4>
-                    <p>Проектируем масштабируемые информационные системы, которые растут вместе с бизнесом.</p>
+                    <div class="skill-top">
+                        <span class="skill-number">06</span>
+                        <span class="skill-line"></span>
+                    </div>
+                    <div class="skill-content">
+                        <h4 class="skill-title">Безопасность</h4>
+                        <p class="skill-description">Аудит безопасности, защита данных, настройка firewall, SSL-сертификаты и мониторинг угроз</p>
+                    </div>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
@@ -330,7 +407,6 @@
                     <img src="images/medma.jpg" alt="Medma">
                     <img src="images/perfomax.png" alt="Perfomax">
                 </div>
-                <!-- ТОЧКИ ДЛЯ КАРУСЕЛИ 1 -->
                 <div class="carousel-dots"></div>
             </div>
         </div>
@@ -352,7 +428,6 @@
                     <img src="images/samokat.png" alt="Samokat">
                     <img src="images/dv.png" alt="DV">
                 </div>
-                <!-- ТОЧКИ ДЛЯ КАРУСЕЛИ 2 -->
                 <div class="carousel-dots"></div>
             </div>
         </div>
@@ -390,7 +465,6 @@
                     <img src="images/idgroup.png" alt="ID Group">
                     <img src="images/horsspb.png" alt="Hors SPB">
                 </div>
-                <!-- ТОЧКИ ДЛЯ КАРУСЕЛИ 3 -->
                 <div class="carousel-dots"></div>
             </div>
         </div>
@@ -431,6 +505,7 @@
     </div>
 </section>
 
+<!-- ===== ОДНА СЕКЦИЯ КОНТАКТОВ (УБРАЛ ДУБЛИКАТ) ===== -->
 <section id="contacts" class="section">
     <div class="container">
         <h2 class="section-title">Свяжитесь с нами как вам удобно</h2>
@@ -439,18 +514,18 @@
             <div class="col-lg-5">
                 <div class="contact-card">
                     <h4>Контакты</h4>
-                    <div class="contact-item">📞 <span>+7 (843) 715-80-66</span></div>
-                    <div class="contact-item">✉️ <span>info@tatarit.ru</span></div>
-                    <div class="contact-item">📍 <span>Россия</span></div>
+                    <div class="contact-item"><span>+7 (843) 715-80-66</span></div>
+                    <div class="contact-item"><span>info@tatarit.ru</span></div>
+                    <div class="contact-item"><span>Россия</span></div>
                     <div class="mt-4">
-                        <a href="https://t.me/olegshabalov" class="btn btn-primary w-100 mb-3" target="_blank">Telegram</a>
-                        <a href="https://wa.me/78437158066" class="btn btn-success w-100" target="_blank">WhatsApp</a>
+                        <a href="https://t.me/olegshabalov" class="btn btn-warning w-100 mb-3" target="_blank">Telegram</a>
+                        <a href="https://wa.me/78437158066" class="btn btn-warning w-100" target="_blank">WhatsApp</a>
                     </div>
                 </div>
             </div>
             <div class="col-lg-7">
                 <div class="contact-form">
-                    <h4 class="mb-4">Заполните анкету</h4>
+                    <h4 class="mb-4">Расскажите о своем проекте</h4>
                     <form id="contactForm">
                         <div class="mb-3">
                             <input id="name" type="text" class="form-control" placeholder="Ваше имя">
@@ -513,7 +588,7 @@
     </div>
 </footer>
 
-<!-- Bootstrap JS (уже был) -->
+<!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
 <!-- ===== ГЛАВНОЕ: подключаем модули в правильном порядке ===== -->
